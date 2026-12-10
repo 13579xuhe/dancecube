@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070a0f">
+  <meta name="description" content="灵韵舞立方工具箱 —— 基于官方 API 的全量舞立方玩家、谱面、排行、战队与机台工具。">
+  <title>灵韵 · 舞立方工具箱</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/main.css?v=1.7.18">
+</head>
+<body>
+  <div class="boot-screen" id="bootScreen">
+    <div class="boot-logo" aria-hidden="true">
+      <svg class="ico"><use href="/img/icons.svg#cube"></use></svg>
+    </div>
+    <div class="boot-text">LINGYUN · DANCECUBE TOOLS</div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航"></aside>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="view" id="view" tabindex="-1"></main>
+      <footer class="app-footer" id="footer"></footer>
+    </div>
+    <nav class="bottom-nav" id="bottomNav" aria-label="移动端导航"></nav>
+  </div>
+
+  <div id="drawerRoot"></div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#070a0f;color:#edf3f8;font-family:sans-serif;padding:24px;text-align:center">
+      灵韵工具箱需要启用 JavaScript 才能运行。
+    </div>
+  </noscript>
+
+  <script src="/vendor/china-area.js"></script>
+  <script type="module" src="/js/app.js?v=1.7.18"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>谱面预览 · DanceCube Studio 引擎</title>
+<link rel="stylesheet" href="/dancecube/preview.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <canvas id="canvas"></canvas>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <span id="loadingText">正在载入谱面引擎</span>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="level-wrap">
+      <span class="level-caption">难度</span>
+      <button class="level-button" id="levelButton" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="levelLabel">—</span></button>
+      <div class="level-menu" id="levelMenu" role="listbox" hidden></div>
+    </div>
+    <button class="play" id="play" type="button">播放</button>
+    <label class="field speed"><span>速度</span><input id="speed" type="range" min="1" max="10" step="0.1" value="8.5" list="speedMarks"><b id="speedValue">8.5</b></label>
+    <label class="field volume"><span>Key音量</span><input id="volume" type="range" min="0" max="200" step="1" value="100"><b id="volumeValue">100</b></label>
+    <div class="progress"><input id="progress" type="range" min="0" max="1" step="0.01" value="0"><span id="time">00:00 / 00:00</span></div>
+    <datalist id="speedMarks"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="6.4"></option><option value="7"></option><option value="7.5"></option><option value="8"></option><option value="8.5"></option><option value="9"></option><option value="9.5"></option><option value="10"></option></datalist>
+  </div>
+  <script src="/dancecube/core.js"></script>
+  <script src="/dancecube/skin-format.js"></script>
+  <script src="/dancecube/mui.js"></script>
+  <script src="/dancecube/skin.js"></script>
+  <script src="/dancecube/preview-shared.js"></script>
+  <script src="/dancecube/formats.js"></script>
+  <script src="/dancecube/preview.js"></script>
+</body>
+</html>
+

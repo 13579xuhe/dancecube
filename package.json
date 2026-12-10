@@ -1,0 +1,26 @@
+﻿{
+  "name": "lingyun-dancecube-tools",
+  "version": "1.7.18",
+  "private": true,
+  "description": "灵韵 · 舞立方工具箱 —— 玩家 / 谱面 / 排行 / 战队 / 机台与谱师工具",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "check": "node --experimental-vm-modules scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": ["dancecube", "舞立方", "谱师", "toolkit"],
+  "license": "MIT"
+}
+
+
+
+
+
+
+
+

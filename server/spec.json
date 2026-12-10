@@ -1,0 +1,4667 @@
+{
+  "generatedAt": "2026-12-04T15:34:57.242Z",
+  "source": "https://dancecube.apifox.cn/llms.txt",
+  "upstream": "https://dancedemo.shenghuayule.com/Dance",
+  "count": 70,
+  "categories": [
+    {
+      "key": "User",
+      "label": "玩家",
+      "icon": "user",
+      "color": "#7cff6b",
+      "order": 1,
+      "desc": "玩家资料、背包、记录、收藏与设置"
+    },
+    {
+      "key": "MusicData",
+      "label": "谱面",
+      "icon": "disc",
+      "color": "#38f0ff",
+      "order": 2,
+      "desc": "官谱、自制谱、评分、评论与兑换码"
+    },
+    {
+      "key": "Common",
+      "label": "通用",
+      "icon": "spark",
+      "color": "#ffd166",
+      "order": 3,
+      "desc": "登录、验证码、搜索等基础能力"
+    },
+    {
+      "key": "AdSpace",
+      "label": "运营",
+      "icon": "spark",
+      "color": "#ffd166",
+      "order": 3,
+      "desc": "首页 banner"
+    },
+    {
+      "key": "Machine",
+      "label": "机台",
+      "icon": "machine",
+      "color": "#ff7ac8",
+      "order": 4,
+      "desc": "机台登录与互动"
+    },
+    {
+      "key": "OAuth",
+      "label": "机台定位",
+      "icon": "map",
+      "color": "#ff7ac8",
+      "order": 4,
+      "desc": "机台位置与在线状态"
+    },
+    {
+      "key": "ReplyTextItem",
+      "label": "机台参数",
+      "icon": "sliders",
+      "color": "#ff7ac8",
+      "order": 4,
+      "desc": "机台公众号参数"
+    },
+    {
+      "key": "Goods",
+      "label": "商店",
+      "icon": "bag",
+      "color": "#c084fc",
+      "order": 5,
+      "desc": "商品、自制谱售卖与购买"
+    },
+    {
+      "key": "Match",
+      "label": "赛事",
+      "icon": "trophy",
+      "color": "#ffb347",
+      "order": 6,
+      "desc": "全民星与战队赛记录"
+    },
+    {
+      "key": "PlaceMatch",
+      "label": "场地赛",
+      "icon": "pin",
+      "color": "#ffb347",
+      "order": 6,
+      "desc": "线下场地比赛"
+    },
+    {
+      "key": "Topic",
+      "label": "社区",
+      "icon": "chat",
+      "color": "#5eead4",
+      "order": 7,
+      "desc": "话题圈、点赞、发布与删除"
+    },
+    {
+      "key": "Team",
+      "label": "战队",
+      "icon": "shield",
+      "color": "#93c5fd",
+      "order": 8,
+      "desc": "战队资料、成员、贡献与排行"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "api-200731379",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 任意玩家信息",
+      "title": "任意玩家信息",
+      "method": "GET",
+      "path": "/api/User/GetInfo",
+      "auth": true,
+      "params": [
+        {
+          "name": "userId",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "玩家 ID",
+          "description": "玩家 ID",
+          "default": ""
+        },
+        {
+          "name": "getNationRank",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "label": "获取积分排名",
+          "description": "是否获取积分排名",
+          "default": true
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "UserID": 468251,
+        "HeadimgURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/132/468251_1680603014020.jpg",
+        "UserName": "Tank 清纯佳人夏缺缺",
+        "Sex": 1,
+        "Phone": "",
+        "CityName": "追赶被你侵犯的机会",
+        "MaxCursorSpeed": 9,
+        "MusicSpeed": 85,
+        "OtherCursorSpeed": "0,55,65,75,85",
+        "MusicScore": 903710,
+        "Point": 0,
+        "RankNation": 507,
+        "ComboPercent": 4530,
+        "LvRatio": 1821,
+        "IsVIP": false,
+        "IsInBlackList": false,
+        "TeamID": 13,
+        "TeamName": "Tank",
+        "StrictMode": 0,
+        "JudgeTip": true,
+        "MirrorMode": false,
+        "MirrorModeVal": 0,
+        "ResultPush": false,
+        "ResultPushPicLevel": 0,
+        "ResultPushPic1": false,
+        "ResultPushPic2": false,
+        "ResultPushPic3": false,
+        "OffsetAutoAdjust": true,
+        "PrivacyLevel": 1,
+        "TitleID": 20,
+        "TitleUrl": "https://ts-asset.oss-cn-shanghai.aliyuncs.com/images/resource/dancecube/resource_171002_1673250937301_6466.png/256",
+        "Brightness": 1,
+        "MuteExpireTime": "1900-01-01 00:00:00",
+        "IsMuted": false,
+        "TipsType": 1,
+        "HeadimgBoxPath": null,
+        "WinTimes": 107,
+        "Coins": 0,
+        "GameLev": 0,
+        "GameLevName": null,
+        "HideCursor": 0,
+        "HpMode": 0,
+        "DeleteStatus": 0,
+        "ParamValues": [
+          {
+            "UserParamValueID": 88,
+            "UserID": 468251,
+            "ParamType": 3,
+            "ExtraParam": 0,
+            "Value": 0,
+            "UpdateTime": null,
+            "UserName": null,
+            "HeadimgURL": null
+          }
+        ],
+        "QuanMinLevels": {
+          "Last": {
+            "MatchName": "S2",
+            "LevelGrade": 0
+          },
+          "Current": {
+            "MatchName": "S3",
+            "LevelPoint": 0,
+            "LevelGrade": 0
+          },
+          "First": {
+            "MatchName": "S1",
+            "LevelGrade": 1
+          }
+        },
+        "IsPrivate": false
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200731379",
+      "sourceIndex": 0,
+      "order": 1
+    },
+    {
+      "id": "api-200751464",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 任意玩家昵称、头像",
+      "title": "任意玩家昵称、头像",
+      "method": "GET",
+      "path": "/api/User/GetNickname",
+      "auth": true,
+      "params": [
+        {
+          "name": "userId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "玩家 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "文档未提供 200 响应示例；响应字段为 UserID(integer)、UserName(string)、HeadimgURL(string)",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200751464",
+      "sourceIndex": 1,
+      "order": 1
+    },
+    {
+      "id": "api-200777461",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 玩家简要信息",
+      "title": "玩家简要信息",
+      "method": "GET",
+      "path": "/api/User/GetSimpleInfo",
+      "auth": true,
+      "params": [
+        {
+          "name": "userId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "玩家 ID",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "getTeamInfo",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "附加战队信息",
+          "description": "",
+          "default": true
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "文档未提供 200 响应示例；响应字段为 UserID、HeadimgURL、TeamID、IsBanned、Phone、Sex、IsMuted、UserName、MuteExpireTime。该接口文档中未定义 Authorization 参数",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200777461",
+      "sourceIndex": 2,
+      "order": 1
+    },
+    {
+      "id": "api-200751501",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 玩家背包",
+      "title": "玩家背包",
+      "method": "GET",
+      "path": "/api/User/GetMyBagNew",
+      "auth": true,
+      "params": [],
+      "body": null,
+      "responseExample": [
+        {
+          "ResourceID": 6590236,
+          "ResourceName": "默认光标",
+          "Intro": null,
+          "OwnerType": 0,
+          "OwnerID": 0,
+          "LocalID": 0,
+          "ResourceType": 6,
+          "ResourceTypeText": "光标",
+          "RelateValue": 0,
+          "ResourcePath": "https://ts-asset.oss-cn-shanghai.aliyuncs.com/images/resource/dancecube/resource_171002_1701422069655_7704.png",
+          "IsActive": false,
+          "ExpireTime": null,
+          "ExpireTimeText": "",
+          "RemainDaysText": "",
+          "UsedValue": 0,
+          "PlaceList": null,
+          "MachineIDs": null,
+          "LikeCount": 0,
+          "IsLiked": false,
+          "Quality": 1
+        },
+        {
+          "ResourceID": 28,
+          "ResourceName": "经典光标",
+          "Intro": null,
+          "OwnerType": 0,
+          "OwnerID": 0,
+          "LocalID": 10000,
+          "ResourceType": 6,
+          "ResourceTypeText": "光标",
+          "RelateValue": 0,
+          "ResourcePath": "https://ts-asset.oss-cn-shanghai.aliyuncs.com/images/resource/dancecube/resource_171002_1701422579629_3530.png",
+          "IsActive": true,
+          "ExpireTime": null,
+          "ExpireTimeText": "",
+          "RemainDaysText": "",
+          "UsedValue": 0,
+          "PlaceList": null,
+          "MachineIDs": null,
+          "LikeCount": 0,
+          "IsLiked": false,
+          "Quality": 1
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200751501",
+      "sourceIndex": 3,
+      "order": 1
+    },
+    {
+      "id": "api-200734061",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 玩家资源",
+      "title": "玩家资源",
+      "method": "GET",
+      "path": "/api/User/GetResourceList",
+      "auth": true,
+      "params": [
+        {
+          "name": "resourceType",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "资源类型",
+          "description": "1-VIP，2-金币，3-点券，4-队徽，5-光标速度，6-光标，7-皮肤，8-头像框，9-歌曲，10-谱面，11-衍生品，12-称号，113-奖励歌曲，14-高级通行证，15-扩展屏皮肤，16-判定字体，17-碎片，18-抽奖次数，19-边框，20-滑条。21-星券。22-宝箱，23-角色，24-槽位，101-其它实物，102-优惠券，103-游戏次数，104-代币，105-现金，106-手套，107-毛巾，108-T恤，109-钥匙扣，110-手腕，111-头箍",
+          "default": 6
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "ResourceID": 1334394,
+          "ResourceName": "牛年专属光标",
+          "ResourceType": 6,
+          "Intro": "【限定光标】只能在牛年期间通过商城进行购买",
+          "ResourcePath": "https://ts-asset.shenghuayule.com/images/resource/dancecube/6036b096c677387d25e7d5c4d425da5282c22c25.png",
+          "LocalID": 8
+        },
+        {
+          "ResourceID": 1714735,
+          "ResourceName": "虎年专属光标",
+          "ResourceType": 6,
+          "Intro": "【限定光标】只能在虎年期间通过商城进行购买",
+          "ResourcePath": "https://ts-asset.oss-cn-shanghai.aliyuncs.com/images/resource/dancecube/resource_171002_1642476477668_6365.png",
+          "LocalID": 13
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200734061",
+      "sourceIndex": 4,
+      "order": 1
+    },
+    {
+      "id": "api-200782479",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 玩家背包套装",
+      "title": "玩家背包套装",
+      "method": "GET",
+      "path": "/api/User/GetMyBagSuit",
+      "auth": true,
+      "params": [],
+      "body": null,
+      "responseExample": [
+        {
+          "ResourceSuitID": 1,
+          "PicPath": "https://ts-asset.oss-cn-shanghai.aliyuncs.com/images/resource/suit/502/159596_1702968236778_4209.png",
+          "Name": "星穹之灯套装",
+          "ResourceIDs": "5095849,5095322,5150975",
+          "ListResource": [
+            {
+              "ResourceID": 5095322,
+              "UserResourceID": 0,
+              "ResourceType": 6,
+              "ResourceTypeText": "光标",
+              "RelateValue": 0,
+              "ResourcePath": "https://ts-asset.oss-cn-shanghai.aliyuncs.com/images/resource/dancecube/resource_171002_1701422382341_3738.png",
+              "IsActive": false,
+              "ExpireTime": null,
+              "RemainDaysText": "",
+              "HasOwned": false,
+              "Quality": 3
+            }
+          ]
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200782479",
+      "sourceIndex": 5,
+      "order": 1
+    },
+    {
+      "id": "api-200734641",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 玩家自制谱列表",
+      "title": "玩家自制谱列表",
+      "method": "GET",
+      "path": "/api/User/GetMyBagMusic",
+      "auth": true,
+      "params": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "标签",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "语言",
+          "description": "1 国语 / 2 粤语 / 3 韩语 / 4 欧美 / 5 其他",
+          "default": 1
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "排序字段",
+          "description": "按接口定义填写",
+          "default": 1
+        },
+        {
+          "name": "ordertype",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "排序方向",
+          "description": "1 升序 / 2 降序",
+          "default": 2
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "关键词",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "List": [
+          {
+            "ResourceID": 11237172,
+            "ResourceName": "三十一分之一的死亡犯",
+            "ResourceType": 10,
+            "Intro": "三十一分之一的死亡犯",
+            "LocalID": 12111,
+            "ResourcePath": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/music/2370548_1721555041226_1.jpg",
+            "ExpireTime": "2042-07-30 22:57:50",
+            "RemainDaysText": "剩余6571天",
+            "LikeCount": 12,
+            "AudioUrl": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/music/2370548_1721554656379_97819.mp3",
+            "IsLiked": false,
+            "LevelList": [
+              {
+                "MusicLev": -1,
+                "MusicLevel": -1,
+                "MusicLevNew": 11
+              },
+              {
+                "MusicLev": 2,
+                "MusicLevel": 17,
+                "MusicLevNew": 15
+              }
+            ],
+            "OwnerID": 2370548,
+            "OwnerName": "我超 初音未来",
+            "Selected": true,
+            "CopyRight": true,
+            "TagList": [
+              "复合",
+              "锁手",
+              "长条"
+            ],
+            "IsEnable": true
+          }
+        ],
+        "RecordCount": 92
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200734641",
+      "sourceIndex": 6,
+      "order": 1
+    },
+    {
+      "id": "api-200735183",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 创作者信息",
+      "title": "创作者信息",
+      "method": "GET",
+      "path": "/api/User/GetMakerInfo",
+      "auth": true,
+      "params": [
+        {
+          "name": "getProfit",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "包含收益",
+          "description": "",
+          "default": false
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "UserID": 898690,
+        "HeadimgURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/132/898690_1721281979419.jpg",
+        "UserName": "wmh",
+        "Sex": 2,
+        "Phone": "",
+        "MakerGrade": 1,
+        "MakerExp": 0,
+        "PriceLimit": 50,
+        "ShareTimesLimit": 5,
+        "AuthStatus": 0,
+        "AuthResult": "",
+        "Company": "",
+        "Intro": "",
+        "IDName": "",
+        "IDNumber": "",
+        "IDCardPic1": "",
+        "IDCardPic2": "",
+        "TotalProfit": 0,
+        "BalaceProfit": 0,
+        "Slot": 3,
+        "SlotTest": 5,
+        "SlotTotal": 3,
+        "SlotTestTotal": 5,
+        "GoodsIDSlot": 2145
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200735183",
+      "sourceIndex": 7,
+      "order": 1
+    },
+    {
+      "id": "api-200749911",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 任意玩家游玩记录",
+      "title": "任意玩家游玩记录",
+      "method": "GET",
+      "path": "/api/User/GetMyRankNew",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicIndex",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "歌曲分类",
+          "description": "1-最新，2-国语，3-粤语，4-韩文，5-欧美，6-其他",
+          "default": 0
+        },
+        {
+          "name": "machineType",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "机台类型",
+          "description": "0-经典，1-Show+",
+          "default": 0
+        },
+        {
+          "name": "musicIDList",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "歌曲 ID 列表（逗号分隔）",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "userId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "玩家 ID",
+          "description": "不填默认获取自己的记录",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "MusicID": 11932,
+          "Name": "Roxy Roxy Go!!",
+          "MusicIndex": 1235,
+          "OwnerType": 1,
+          "ItemRankList": [
+            {
+              "MusicLev": 15,
+              "MusicLevOld": 2,
+              "RecordTime": "2024-07-21 14:13:39",
+              "PlayerScore": 123686,
+              "ComboCount": 247,
+              "PlayerPercent": 9708,
+              "PlayerMiss": 20,
+              "MusicRank": 17,
+              "MusicRanking": 999
+            }
+          ]
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200749911",
+      "sourceIndex": 8,
+      "order": 1
+    },
+    {
+      "id": "api-200749995",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 玩家成绩截图",
+      "title": "玩家成绩截图",
+      "method": "GET",
+      "path": "/api/User/GetScoreSnapshot",
+      "auth": true,
+      "params": [],
+      "body": null,
+      "responseExample": [
+        {
+          "AddTime": "2024-07-14 15:38:07",
+          "MusicID": 0,
+          "MusicLev": 15,
+          "Url": "https://userfiles.shenghuayule.com/score/snapshot_898690_1720913888.jpg",
+          "MusicName": "トリアン爆弾"
+        },
+        {
+          "AddTime": "2024-07-06 15:44:07",
+          "MusicID": 0,
+          "MusicLev": 14,
+          "Url": "https://userfiles.shenghuayule.com/score/snapshot_898690_1720223048.jpg",
+          "MusicName": "Rigels Apocalypse"
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200749995",
+      "sourceIndex": 9,
+      "order": 1
+    },
+    {
+      "id": "api-200750094",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 最近游玩记录",
+      "title": "最近游玩记录",
+      "method": "GET",
+      "path": "/api/User/GetLastPlay",
+      "auth": true,
+      "params": [],
+      "body": null,
+      "responseExample": [
+        {
+          "MachineID": 796601780917437000,
+          "RecordTime": "2024-08-02 14:24:43",
+          "PlayerPerfect": 20,
+          "PlayerScore": 2219,
+          "MusicID": 11231,
+          "MusicName": "Cotton Eye Joe",
+          "MusicLevOld": 0,
+          "MusicLev": 11,
+          "PlayerPercent": 578,
+          "ComboCount": 10,
+          "PlayerMiss": 10,
+          "MusicLevel": 4,
+          "PlayerGreat": 2,
+          "PlayerGood": 1
+        },
+        {
+          "MachineID": 796601780917437000,
+          "RecordTime": "2024-07-28 17:22:31",
+          "PlayerPerfect": 273,
+          "PlayerScore": 35493,
+          "MusicID": 420,
+          "MusicName": "Loner",
+          "MusicLevOld": 1,
+          "MusicLev": 14,
+          "PlayerPercent": 3149,
+          "ComboCount": 69,
+          "PlayerMiss": 601,
+          "MusicLevel": 14,
+          "PlayerGreat": 56,
+          "PlayerGood": 69
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200750094",
+      "sourceIndex": 10,
+      "order": 1
+    },
+    {
+      "id": "api-200750313",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 玩家账户信息",
+      "title": "玩家账户信息",
+      "method": "GET",
+      "path": "/api/User/GetAccountInfo",
+      "auth": true,
+      "params": [
+        {
+          "name": "userId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "玩家 ID",
+          "description": "只能填当前用户 id",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "UserID": 898690,
+        "Gold": 23529,
+        "StarCoin": 15,
+        "Ticket": 0,
+        "GoldFirstRechargeDisc": false,
+        "TicketFirstRechargeDisc": false,
+        "MemberType": 0,
+        "TeamGold": 0
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200750313",
+      "sourceIndex": 11,
+      "order": 1
+    },
+    {
+      "id": "api-200750553",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 玩家歌曲偏移",
+      "title": "玩家歌曲偏移",
+      "method": "GET",
+      "path": "/api/User/GetUserOffsetConfig",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicIndex",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "歌曲分类",
+          "description": "0-最新，1-国语，2-粤语，3-韩文，4-欧美，6-其他",
+          "default": 0
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "关键词",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "Name": "核心共振",
+          "Index": 1,
+          "ValOffset": 0,
+          "IsFavorite": false,
+          "IsPlayer": false,
+          "MusicID": 11944,
+          "MusicIndex": 0
+        },
+        {
+          "Name": "Sumarvindur",
+          "Index": 2,
+          "ValOffset": 0,
+          "IsFavorite": false,
+          "IsPlayer": false,
+          "MusicID": 11943,
+          "MusicIndex": 0
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200750553",
+      "sourceIndex": 12,
+      "order": 1
+    },
+    {
+      "id": "api-200750709",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 历史战力值",
+      "title": "历史战力值",
+      "method": "GET",
+      "path": "/api/User/GetLvRatioHistory",
+      "auth": true,
+      "params": [
+        {
+          "name": "userId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "玩家 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "HistoryID": 41112190,
+          "UserID": 898690,
+          "HeadimgURL": null,
+          "UserName": null,
+          "LogTime": "2024-07-04 02:01:48",
+          "LvRatio": 1877
+        },
+        {
+          "HistoryID": 41222573,
+          "UserID": 898690,
+          "HeadimgURL": null,
+          "UserName": null,
+          "LogTime": "2024-07-08 02:07:59",
+          "LvRatio": 1905
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200750709",
+      "sourceIndex": 13,
+      "order": 1
+    },
+    {
+      "id": "api-200751003",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 全国歌曲排行榜",
+      "title": "全国歌曲排行榜",
+      "method": "GET",
+      "path": "/api/User/GetMusicRankingNew",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicIndex",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "歌曲分类",
+          "description": "1-最新，2-国语，3-粤语，4-韩文，5-欧美，6-其他，100-网易云，101-尘音",
+          "default": 0
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "关键词",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        },
+        {
+          "name": "machineRank",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "机台排行",
+          "description": "是否获取机台排行",
+          "default": false
+        },
+        {
+          "name": "isStrict",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "专业模式",
+          "description": "专业模式\n",
+          "default": false
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "RecordCount": 10,
+        "List": [
+          {
+            "MusicID": 11932,
+            "Name": "Roxy Roxy Go!!",
+            "Cover": "https://asset-music.oss-cn-shanghai.aliyuncs.com/dancecube/502_roxy+roxy+go!!.jpg/200",
+            "Accredit": 0,
+            "OfficialLink": "",
+            "MusicDataItemList": [
+              {
+                "MusicLev": 12,
+                "MusicLevOld": 0,
+                "MusicLevel": 5,
+                "UserName": "BEITA"
+              },
+              {
+                "MusicLev": 15,
+                "MusicLevOld": 2,
+                "MusicLevel": 17,
+                "UserName": "睡到自然醒"
+              }
+            ]
+          }
+        ]
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200751003",
+      "sourceIndex": 14,
+      "order": 1
+    },
+    {
+      "id": "api-200751285",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 指定歌曲排行榜",
+      "title": "指定歌曲排行榜",
+      "method": "GET",
+      "path": "/api/User/GetRankByMusicID",
+      "auth": false,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "谱面 / 歌曲 ID",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "lvNew",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "难度（新版）",
+          "description": "11-经典基础，12-经典进阶，13-经典专家，14-经典大师，15-经典传奇，101-秀基础，102-秀进阶，103-秀专家，104-秀大师，105-秀传奇",
+          "default": 15
+        },
+        {
+          "name": "machineRank",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "机台排行",
+          "description": "",
+          "default": false
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "UserID": 388281,
+          "LvName": "UZNp",
+          "LvCityName": "上海浦东新区",
+          "LvURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/96/388281_1646021108445.jpg",
+          "Time": "2024-01-15 18:37",
+          "ComCount": 669,
+          "MissCount": 0,
+          "Score": 66900,
+          "PercentScore": "100.00",
+          "AllComFlag": "1",
+          "AllScore": "1",
+          "LvIndex": 1
+        },
+        {
+          "UserID": 555840,
+          "LvName": "GREAT⭐️UMR",
+          "LvCityName": "福建省福州市",
+          "LvURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/96/555840_1722664679893.jpg",
+          "Time": "2023-09-22 14:27",
+          "ComCount": 669,
+          "MissCount": 0,
+          "Score": 66900,
+          "PercentScore": "100.00",
+          "AllComFlag": "1",
+          "AllScore": "1",
+          "LvIndex": 2
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "该接口文档中未定义 Authorization 参数",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200751285",
+      "sourceIndex": 15,
+      "order": 1
+    },
+    {
+      "id": "api-200782624",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "修改用户信息",
+      "title": "修改用户信息",
+      "method": "PUT",
+      "path": "/api/User/ChangeInfo",
+      "auth": true,
+      "params": [
+        {
+          "name": "userId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "玩家 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": {
+        "contentType": "application/json",
+        "schemaType": "object",
+        "fields": [
+          {
+            "name": "HeadimgURL",
+            "required": true,
+            "type": "string",
+            "description": "",
+            "label": "头像地址"
+          },
+          {
+            "name": "UserName",
+            "required": true,
+            "type": "string",
+            "description": "",
+            "label": "昵称"
+          },
+          {
+            "name": "Sex",
+            "required": true,
+            "type": "integer",
+            "description": "",
+            "label": "性别"
+          },
+          {
+            "name": "CityName",
+            "required": true,
+            "type": "string",
+            "description": "",
+            "label": "地区"
+          }
+        ],
+        "requestExample": {
+          "HeadimgURL": "",
+          "UserName": "NDS.Spring.",
+          "Sex": 2,
+          "CityName": "河北省唐山市"
+        }
+      },
+      "responseExample": {},
+      "responseFields": [],
+      "responseType": "*/*",
+      "description": "",
+      "danger": true,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200782624",
+      "sourceIndex": 16,
+      "order": 1
+    },
+    {
+      "id": "api-200782733",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 收藏的乐曲",
+      "title": "收藏的乐曲",
+      "method": "GET",
+      "path": "/api/User/GetMyFavoriteMusic",
+      "auth": true,
+      "params": [],
+      "body": null,
+      "responseExample": [
+        {
+          "UserFavoriteMusicID": 0,
+          "UserID": 0,
+          "MusicID": 707,
+          "Name": "arise"
+        },
+        {
+          "UserFavoriteMusicID": 0,
+          "UserID": 0,
+          "MusicID": 5711,
+          "Name": "The Endless For Traveler"
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200782733",
+      "sourceIndex": 17,
+      "order": 1
+    },
+    {
+      "id": "api-200782772",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "收藏指定的乐曲",
+      "title": "收藏指定的乐曲",
+      "method": "POST",
+      "path": "/api/User/AddFavoriteMusic",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "谱面 / 歌曲 ID",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": {},
+      "responseFields": [],
+      "responseType": "*/*",
+      "description": "",
+      "danger": true,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200782772",
+      "sourceIndex": 18,
+      "order": 1
+    },
+    {
+      "id": "api-200782788",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "删除收藏的乐曲",
+      "title": "删除收藏的乐曲",
+      "method": "POST",
+      "path": "/api/User/DelFavoriteMusic",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "谱面 / 歌曲 ID",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": {},
+      "responseFields": [],
+      "responseType": "*/*",
+      "description": "",
+      "danger": true,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200782788",
+      "sourceIndex": 19,
+      "order": 1
+    },
+    {
+      "id": "api-200783040",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "使用指定的物品",
+      "title": "使用指定的物品",
+      "method": "PUT",
+      "path": "/api/User/Apply",
+      "auth": true,
+      "params": [
+        {
+          "name": "resourceId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "resourceId",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": {},
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": true,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200783040",
+      "sourceIndex": 20,
+      "order": 1
+    },
+    {
+      "id": "api-200752873",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 所有官谱",
+      "title": "所有官谱",
+      "method": "GET",
+      "path": "/Music/GetMusicList",
+      "auth": false,
+      "params": [
+        {
+          "name": "getAdvanced",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "包含进阶信息",
+          "description": "",
+          "default": false
+        },
+        {
+          "name": "getNotDisplay",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "包含隐藏谱面",
+          "description": "",
+          "default": false
+        },
+        {
+          "name": "getaudio",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "包含音频",
+          "description": "",
+          "default": false
+        },
+        {
+          "name": "getitem",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "包含道具",
+          "description": "",
+          "default": false
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200752873",
+      "sourceIndex": 21,
+      "order": 2
+    },
+    {
+      "id": "api-200760222",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 歌曲等级信息",
+      "title": "歌曲等级信息",
+      "method": "GET",
+      "path": "/MusicData/GetValidMusicList",
+      "auth": true,
+      "params": [
+        {
+          "name": "ownerType",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "归属类型",
+          "description": "1 官方 / 2 自制，按接口场景填写",
+          "default": 1
+        },
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "谱面 / 歌曲 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200760222",
+      "sourceIndex": 22,
+      "order": 2
+    },
+    {
+      "id": "api-200735277",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 玩家自制谱列表",
+      "title": "玩家自制谱列表",
+      "method": "GET",
+      "path": "/api/MusicData/GetMyMusicList",
+      "auth": true,
+      "params": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "状态",
+          "description": "按接口定义填写，0 通常表示全部",
+          "default": 0
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "排序字段",
+          "description": "按接口定义填写",
+          "default": 1
+        },
+        {
+          "name": "ordertype",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "排序方向",
+          "description": "1 升序 / 2 降序",
+          "default": 2
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "List": [],
+        "RecordCount": 0
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200735277",
+      "sourceIndex": 23,
+      "order": 2
+    },
+    {
+      "id": "api-200762229",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 自制谱谱面评分",
+      "title": "自制谱谱面评分",
+      "method": "GET",
+      "path": "/api/MusicData/GetScoreStat",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "谱面 / 歌曲 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "MyScore": 0,
+        "Least": 5,
+        "Score": 4.6935,
+        "Count": 447,
+        "List": [
+          {
+            "Score": "5",
+            "Percent": 0.8412
+          }
+        ]
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200762229",
+      "sourceIndex": 24,
+      "order": 2
+    },
+    {
+      "id": "api-200762265",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 自制谱谱面评论",
+      "title": "自制谱谱面评论",
+      "method": "GET",
+      "path": "/api/MusicData/GetReplies",
+      "auth": false,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "谱面 / 歌曲 ID",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "lastId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "游标 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "TopicID": 356612,
+          "UserID": 5889667,
+          "UserName": "孤云",
+          "HeadimgURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/132/5889667_1718963709402.jpg",
+          "AddTime": "2024-07-14 20:35:48",
+          "AddTimeText": "07-14 20:35",
+          "Content": "<p>豪丸爱玩</p>",
+          "PlayCount": 47,
+          "Score": 5,
+          "ReplyList": []
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200762265",
+      "sourceIndex": 25,
+      "order": 2
+    },
+    {
+      "id": "api-250431449",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 自制谱商品页面信息",
+      "title": "自制谱商品页面信息",
+      "method": "GET",
+      "path": "/api/MusicData/GetGoodsInfo",
+      "auth": false,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "谱面 / 歌曲 ID",
+          "description": "musicID",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-250431449",
+      "sourceIndex": 26,
+      "order": 2
+    },
+    {
+      "id": "api-200762373",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 已上架歌曲谱面文件",
+      "title": "已上架歌曲谱面文件",
+      "method": "GET",
+      "path": "/api/MusicData/GetGoodsInfo",
+      "auth": false,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "谱面 / 歌曲 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "GoodsID": 322,
+        "GoodsName": "出山DJ",
+        "GoodsIntro": "感谢墩墩和缺缺的鼎力支持！目前已经有一个不戴口罩还拆机的小伙子被抓了，请大家文明出勤，不要拆机！",
+        "PicPath": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/music/492882_1631451006386_1.jpg",
+        "PriceSale": 233,
+        "AccountItemType": 2,
+        "AccountItemTypeText": "金币",
+        "ExpireDuration": 1,
+        "ExpireUnitType": 2,
+        "ExpireUnitTypeText": "1天",
+        "BuyLimit": 0,
+        "ResourceType": 10,
+        "IsEnabled": true,
+        "IsPurchased": false,
+        "IsPlayed": false,
+        "MusicID": 3274,
+        "LevelList": [
+          {
+            "MusicLev": -1,
+            "MusicLevel": -1,
+            "MusicLevNew": 11
+          }
+        ],
+        "OwnerID": 492882,
+        "OwnerName": "Tank  止戈",
+        "UserID": 492882,
+        "Score": 0,
+        "BPM": 134,
+        "BeginSeconds": 2.2,
+        "TagList": [],
+        "ListFile": [
+          {
+            "MusicLev": 13,
+            "FileType": 1,
+            "Url": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/music/492882_1631528381490.txt",
+            "PreviewUrl": "",
+            "IsBad": false
+          }
+        ],
+        "ListPrice": [
+          {
+            "GoodsPriceID": 173,
+            "GoodsID": 322,
+            "ExpireUnitType": 2,
+            "ExpireDuration": 1,
+            "ValueGold": 233,
+            "ValueStarCoin": 0,
+            "ValueUnitType": 1,
+            "IsEnabled": true
+          }
+        ]
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200762373",
+      "sourceIndex": 27,
+      "order": 2
+    },
+    {
+      "id": "api-200782520",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "兑换自制铺",
+      "title": "兑换自制铺",
+      "method": "POST",
+      "path": "/api/MusicData/GainMusicByCode",
+      "auth": true,
+      "params": [
+        {
+          "name": "code",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "兑换码",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": " ",
+      "responseFields": [],
+      "responseType": "*/*",
+      "description": "",
+      "danger": true,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200782520",
+      "sourceIndex": 28,
+      "order": 2
+    },
+    {
+      "id": "api-211851727",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 自制铺兑换码",
+      "title": "自制铺兑换码",
+      "method": "GET",
+      "path": "/api/MusicData/GetMusicCode",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "谱面 / 歌曲 ID",
+          "description": "自制谱ID",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "Code": "3D0k4Db50102FA0"
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "传统发码，一次只能发一个，有效期都是1年",
+      "danger": true,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-211851727",
+      "sourceIndex": 29,
+      "order": 2
+    },
+    {
+      "id": "api-211802506",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 自制铺兑换码（组合包）",
+      "title": "自制铺兑换码（组合包）",
+      "method": "POST",
+      "path": "/api/MusicData/GetAllMusicCodes",
+      "auth": true,
+      "params": [
+        {
+          "name": "onecode",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "一码通兑",
+          "description": "是否一个码兑换全部的歌曲，填True表示一个码可兑换这次生成的全部歌曲，填False表示每个歌曲单独生成兑换码",
+          "default": true
+        }
+      ],
+      "body": {
+        "contentType": "application/json",
+        "schemaType": "array",
+        "fields": [
+          {
+            "name": "MusicID",
+            "required": true,
+            "type": "integer",
+            "description": "歌曲ID",
+            "label": "歌曲 ID"
+          },
+          {
+            "name": "ExpireDuration",
+            "required": true,
+            "type": "integer",
+            "description": "填写整数为单位的时间长度",
+            "label": "有效时长"
+          },
+          {
+            "name": "ExpireUnitType",
+            "required": true,
+            "type": "integer",
+            "description": "0-永久、1-次数、7-分钟、8-小时（官方app暂无生成途径），2-天，3-周，4-月，5-季，6-年",
+            "label": "时长单位"
+          }
+        ],
+        "requestExample": [
+          {
+            "MusicID": 8177,
+            "ExpireDuration": 1,
+            "ExpireUnitType": 6
+          },
+          {
+            "MusicID": 8204,
+            "ExpireDuration": 1,
+            "ExpireUnitType": 6
+          },
+          {
+            "MusicID": 12017,
+            "ExpireDuration": 1,
+            "ExpireUnitType": 6
+          }
+        ]
+      },
+      "responseExample": [
+        {
+          "CodeID": 0,
+          "MusicID": "8177",
+          "MusicLev": 0,
+          "ShareTime": "0001-01-01 00:00:00",
+          "Code": "30mv4Dq5C108fF0",
+          "CodeExpireTime": "0001-01-01 00:00:00",
+          "ReceiverID": 0,
+          "IsUsed": false,
+          "UsedTime": null,
+          "ExpireDuration": 0,
+          "ExpireUnitType": 0,
+          "ExpireUnitTypeText": "永久",
+          "MusicName": null,
+          "ItemText": "谱面",
+          "Count": 0
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "对应谱师发码界面的勾选发码，可选择是否发单码（即是否一码兑换全部歌曲）",
+      "danger": true,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-211802506",
+      "sourceIndex": 30,
+      "order": 2
+    },
+    {
+      "id": "api-211860138",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 剩余发码次数",
+      "title": "剩余发码次数",
+      "method": "GET",
+      "path": "/api/MusicData/GetCodeRemainTimes",
+      "auth": true,
+      "params": [],
+      "body": null,
+      "responseExample": {
+        "Remain": 141
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "查询谱师今日剩余发码次数",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-211860138",
+      "sourceIndex": 31,
+      "order": 2
+    },
+    {
+      "id": "api-211872408",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "获取 创作者页面的谱面列表",
+      "title": "创作者页面的谱面列表",
+      "method": "GET",
+      "path": "/api/MusicData/GetMyPublishMusic",
+      "auth": true,
+      "params": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "页码",
+          "description": "页码",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "每页数量",
+          "description": "单页尺寸（查询时填9999可以避免分页",
+          "default": 20
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "List": [
+          {
+            "GoodsIntro": "望影の方舟Six\n很多个人合作写的，嗯没了",
+            "PlayBegin": 0,
+            "PicPath": "https://asset-music.oss-cn-shanghai.aliyuncs.com/502_%E6%9C%9B%E5%BD%B1%E3%81%AE%E6%96%B9%E8%88%9FSix_thumbnail.jpg",
+            "GoodsID": 6321,
+            "MusicDataItemList": [
+              {
+                "GoodsIntro": "6321",
+                "IsFormal": false,
+                "AddTime": "2024-08-29 15:55:14",
+                "RefuseResult": null,
+                "MusicCombo": 1108,
+                "MusicLevel": 19,
+                "GoodsID": 6321,
+                "ExpireUnitType": 2,
+                "HateCount": 2,
+                "IsOnSale": false,
+                "MusicDataItemID": 22620,
+                "UpdateTime": "2024-08-29 15:55:14",
+                "LikeCount": 1,
+                "MusicID": 13066,
+                "MusicLevNew": 15,
+                "ExpireDuration": 1,
+                "ExpireUnitTypeText": "1天",
+                "Status": 0,
+                "ReleaseDate": "1900-01-01 00:00:00",
+                "MusicLev": 2,
+                "IsBad": false,
+                "PriceSale": 50
+              }
+            ],
+            "PlayEnd": 0,
+            "ExpireUnitType": 2,
+            "Name": "望影の方舟Six",
+            "Profit": 100,
+            "MusicSlotID": 4557,
+            "IsOnSale": false,
+            "DownloadCount": 4,
+            "LikeCount": 1,
+            "MusicID": 13066,
+            "ExpireDuration": 1,
+            "IsBad": false,
+            "ClicksRatio": 14,
+            "ReleaseDate": "2024-08-29 00:00:00",
+            "PriceSale": 50,
+            "TagList": []
+          }
+        ],
+        "RecordCount": 6
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "获取自制谱页面的谱面列表",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-211872408",
+      "sourceIndex": 32,
+      "order": 2
+    },
+    {
+      "id": "api-200735855",
+      "category": "Common",
+      "categoryLabel": "通用",
+      "name": "搜索 玩家/战队",
+      "title": "搜索 玩家/战队",
+      "method": "GET",
+      "path": "/api/Common/Search",
+      "auth": true,
+      "params": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "关键词",
+          "description": "玩家仅支持ID",
+          "default": ""
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "搜索类型",
+          "description": "0-不限，1-玩家，2-战队；为空默认为1",
+          "default": 1
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "List": [
+          {
+            "ID": 468251,
+            "Name": "Tank 清纯佳人夏缺缺",
+            "HeadimgURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/132/468251_1680603014020.jpg",
+            "Type": 1,
+            "Sex": 1,
+            "LvRatio": 1821,
+            "Region": "追赶被你侵犯的机会",
+            "Lv": 0,
+            "Rank": 0
+          }
+        ],
+        "RecordCount": 0
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "通用",
+        "icon": "spark",
+        "color": "#ffd166",
+        "order": 3,
+        "desc": "登录、验证码、搜索等基础能力"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200735855",
+      "sourceIndex": 33,
+      "order": 3
+    },
+    {
+      "id": "api-200773242",
+      "category": "Common",
+      "categoryLabel": "通用",
+      "name": "获取 登录二维码",
+      "title": "登录二维码",
+      "method": "GET",
+      "path": "/api/Common/GetQrCode",
+      "auth": false,
+      "params": [
+        {
+          "name": "id",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "id",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "文档 200 响应字段（schema，无 example）：ID(string)、QrcodeUrl(string)、ExpireTime(string)、UserID(integer)，均为 required。",
+      "danger": false,
+      "meta": {
+        "label": "通用",
+        "icon": "spark",
+        "color": "#ffd166",
+        "order": 3,
+        "desc": "登录、验证码、搜索等基础能力"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200773242",
+      "sourceIndex": 34,
+      "order": 3
+    },
+    {
+      "id": "api-200773954",
+      "category": "Common",
+      "categoryLabel": "通用",
+      "name": "获取 登录图形验证码",
+      "title": "登录图形验证码",
+      "method": "GET",
+      "path": "/api/Common/GetGraphCode",
+      "auth": false,
+      "params": [
+        {
+          "name": "phone",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "手机号",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "image",
+      "description": "文档 200 响应 Content-Type 为 */*，example 为一段 base64 编码的 GIF 图片数据（完整 base64 过长，此处未内联）。",
+      "danger": false,
+      "meta": {
+        "label": "通用",
+        "icon": "spark",
+        "color": "#ffd166",
+        "order": 3,
+        "desc": "登录、验证码、搜索等基础能力"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200773954",
+      "sourceIndex": 35,
+      "order": 3
+    },
+    {
+      "id": "api-200774231",
+      "category": "Common",
+      "categoryLabel": "通用",
+      "name": "获取 登录SMS验证码",
+      "title": "登录SMS验证码",
+      "method": "GET",
+      "path": "/api/Common/GetSMSCode",
+      "auth": false,
+      "params": [
+        {
+          "name": "phone",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "手机号",
+          "description": "手机号",
+          "default": ""
+        },
+        {
+          "name": "graphCode",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "图形验证码",
+          "description": "图形验证码",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "text",
+      "description": "文档 200 响应 Content-Type 为 */*，schema 为空对象（无字段），无 example。",
+      "danger": false,
+      "meta": {
+        "label": "通用",
+        "icon": "spark",
+        "color": "#ffd166",
+        "order": 3,
+        "desc": "登录、验证码、搜索等基础能力"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200774231",
+      "sourceIndex": 36,
+      "order": 3
+    },
+    {
+      "id": "api-200773313",
+      "category": "Common",
+      "categoryLabel": "通用",
+      "name": "获取 Token",
+      "title": "Token",
+      "method": "POST",
+      "path": "/token",
+      "auth": false,
+      "params": [],
+      "body": {
+        "contentType": "application/x-www-form-urlencoded",
+        "schemaType": "object",
+        "fields": [
+          {
+            "name": "client_type",
+            "required": true,
+            "type": "string",
+            "description": "qrcode、phone",
+            "example": "qrcode",
+            "label": "登录方式"
+          },
+          {
+            "name": "grant_type",
+            "required": true,
+            "type": "string",
+            "description": "",
+            "example": "client_credentials",
+            "label": "授权类型"
+          },
+          {
+            "name": "client_id",
+            "required": true,
+            "type": "string",
+            "description": "获取登录二维码中携带的 ID 或手机号登录时的手机号",
+            "example": "",
+            "label": "客户端 ID / 手机号"
+          },
+          {
+            "name": "client_secret",
+            "required": false,
+            "type": "string",
+            "description": "手机号登录的 SMS 验证码",
+            "example": "",
+            "label": "短信验证码"
+          }
+        ],
+        "requestExample": {
+          "client_type": "qrcode",
+          "grant_type": "client_credentials",
+          "client_id": "",
+          "client_secret": ""
+        }
+      },
+      "responseExample": {
+        "access_token": "",
+        "token_type": "bearer",
+        "expires_in": 604799,
+        "refresh_token": "",
+        "grantType": "client_credentials",
+        "clientType": "qrcode",
+        "userId": "898690",
+        "issued": "2024-08-03 19:06:23",
+        "expires": "2024-08-10 19:06:23",
+        "refreshExpires": "2024-08-18 19:06:23",
+        "refreshTokenExpriesIn": "21600"
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "文档 400 响应：{error: string}（如 error=unauthorized_client）。响应 schema 另含 userInfo(string)，但成功示例中未出现。文档字段名为 userId（驼峰），非 user_id。",
+      "danger": false,
+      "meta": {
+        "label": "通用",
+        "icon": "spark",
+        "color": "#ffd166",
+        "order": 3,
+        "desc": "登录、验证码、搜索等基础能力"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200773313",
+      "sourceIndex": 37,
+      "order": 3
+    },
+    {
+      "id": "api-206192201",
+      "category": "Common",
+      "categoryLabel": "通用",
+      "name": "刷新 Token",
+      "title": "刷新 Token",
+      "method": "POST",
+      "path": "/token",
+      "auth": false,
+      "params": [],
+      "body": {
+        "contentType": "application/x-www-form-urlencoded",
+        "schemaType": "object",
+        "fields": [
+          {
+            "name": "client_type",
+            "required": true,
+            "type": "string",
+            "description": "",
+            "example": "qrcode",
+            "label": "登录方式"
+          },
+          {
+            "name": "grant_type",
+            "required": true,
+            "type": "string",
+            "description": "",
+            "example": "refresh_token",
+            "label": "授权类型"
+          },
+          {
+            "name": "refresh_token",
+            "required": true,
+            "type": "string",
+            "description": "",
+            "example": "",
+            "label": "刷新令牌"
+          }
+        ],
+        "requestExample": {
+          "client_type": "qrcode",
+          "grant_type": "refresh_token",
+          "refresh_token": ""
+        }
+      },
+      "responseExample": {
+        "access_token": "xxxxxx",
+        "token_type": "bearer",
+        "expires_in": 604799,
+        "refresh_token": "xxxx",
+        "grantType": "client_credentials",
+        "clientType": "qrcode",
+        "userId": "898690",
+        "issued": "2024-08-19 15:05:45",
+        "expires": "2024-08-26 15:05:45",
+        "refreshExpires": "2024-09-03 15:05:45",
+        "refreshTokenExpriesIn": "21600"
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "与 GetToken 同为 POST /token，靠 grant_type=refresh_token 区分。",
+      "danger": false,
+      "meta": {
+        "label": "通用",
+        "icon": "spark",
+        "color": "#ffd166",
+        "order": 3,
+        "desc": "登录、验证码、搜索等基础能力"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-206192201",
+      "sourceIndex": 38,
+      "order": 3
+    },
+    {
+      "id": "api-200778270",
+      "category": "AdSpace",
+      "categoryLabel": "运营",
+      "name": "获取 首页banner",
+      "title": "首页banner",
+      "method": "GET",
+      "path": "/api/AdSpace/GetAdSpaceListNew",
+      "auth": false,
+      "params": [],
+      "body": null,
+      "responseExample": [
+        {
+          "id": 53,
+          "imgUrl": "https://ts-asset.oss-cn-shanghai.aliyuncs.com/images/slider/225893_1721813978416.png",
+          "imgUrl1": "",
+          "imgUrl2": "",
+          "linkUrl": "https://mp.weixin.qq.com/s?__biz=MzI1MTMyOTI2Mw==&mid=2247491833&idx=2&sn=e76ccc8a8886310f1c5c2540965f7651&chksm=e9f60f79de81866fc63464117362d47a60124582a610f8642bb303be1e903a0d910116474d92&token=1617571149&lang=zh_CN#rd",
+          "showPlace": 1,
+          "sortId": 1,
+          "sliderType": 1,
+          "sliderType2": 1,
+          "verifyRequired": 0,
+          "markType": 0,
+          "stayTime": 0,
+          "listText": []
+        }
+      ],
+      "responseFields": [
+        "id",
+        "imgUrl",
+        "imgUrl1",
+        "imgUrl2",
+        "linkUrl",
+        "showPlace",
+        "sortId",
+        "sliderType",
+        "sliderType2",
+        "verifyRequired",
+        "markType",
+        "stayTime",
+        "listText"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "运营",
+        "icon": "spark",
+        "color": "#ffd166",
+        "order": 3,
+        "desc": "首页 banner"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200778270",
+      "sourceIndex": 61,
+      "order": 3
+    },
+    {
+      "id": "api-200735916",
+      "category": "Machine",
+      "categoryLabel": "机台",
+      "name": "扫码登录机台",
+      "title": "扫码登录机台",
+      "method": "GET",
+      "path": "/api/Machine/AppLogin",
+      "auth": true,
+      "params": [
+        {
+          "name": "qrCode",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "机台二维码",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": {},
+      "responseFields": [],
+      "responseType": "json",
+      "description": "文档 200 响应 schema 为空对象（type: object, properties: {}），无 example。",
+      "danger": true,
+      "meta": {
+        "label": "机台",
+        "icon": "machine",
+        "color": "#ff7ac8",
+        "order": 4,
+        "desc": "机台登录与互动"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200735916",
+      "sourceIndex": 39,
+      "order": 4
+    },
+    {
+      "id": "api-200736037",
+      "category": "OAuth",
+      "categoryLabel": "机台定位",
+      "name": "获取 机台列表",
+      "title": "机台列表",
+      "method": "GET",
+      "path": "/OAuth/GetMachineListByLocation",
+      "auth": false,
+      "params": [
+        {
+          "name": "lng",
+          "in": "query",
+          "required": true,
+          "type": "number",
+          "label": "经度",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "required": true,
+          "type": "number",
+          "label": "纬度",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "MachineTerminalID": "3474302014105596720",
+          "UpdateTime": "/Date(1698031206670)/",
+          "OpenId": "o71jLwekx0tTQKlPBAzYPFBDf5sA",
+          "LightUserID": 878994,
+          "PlaceName": "慢车道",
+          "ProvinceAndCity": "四川省 成都市 武侯区",
+          "Address": "天仁路388号凯德天府四楼",
+          "Longitude": 104.069110593816,
+          "Latitude": 30.6026929469737,
+          "Img1": "TerminalPhoto/3033303146333730_1.jpg",
+          "Img2": "TerminalPhoto/3033303146333730_2.jpg",
+          "VerifiedState": 2,
+          "HeadimgURL": null,
+          "UserName": null,
+          "Online": true,
+          "MachineType": 1
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "文档 tag 为 ' OAuth'。200 响应为对象数组，示例仅保留 1 个元素（原示例共 60 余项）。",
+      "danger": false,
+      "meta": {
+        "label": "机台定位",
+        "icon": "map",
+        "color": "#ff7ac8",
+        "order": 4,
+        "desc": "机台位置与在线状态"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200736037",
+      "sourceIndex": 40,
+      "order": 4
+    },
+    {
+      "id": "api-200763320",
+      "category": "OAuth",
+      "categoryLabel": "机台定位",
+      "name": "获取 机台在线状态",
+      "title": "机台在线状态",
+      "method": "GET",
+      "path": "/OAuth/GetMachineOnlineStatus",
+      "auth": false,
+      "params": [
+        {
+          "name": "machineId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "机台 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "文档 tag 为 ' OAuth'。200 响应字段（schema，无 example）：Online(boolean)，required。",
+      "danger": false,
+      "meta": {
+        "label": "机台定位",
+        "icon": "map",
+        "color": "#ff7ac8",
+        "order": 4,
+        "desc": "机台位置与在线状态"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200763320",
+      "sourceIndex": 41,
+      "order": 4
+    },
+    {
+      "id": "api-200737741",
+      "category": "ReplyTextItem",
+      "categoryLabel": "机台参数",
+      "name": "获取 个人参数详情",
+      "title": "个人参数详情",
+      "method": "GET",
+      "path": "/api/ReplyTextItem/GetAllList",
+      "auth": false,
+      "params": [
+        {
+          "name": "gold",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "金币数量",
+          "description": "金币数",
+          "default": null
+        },
+        {
+          "name": "machineId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "机台 ID",
+          "description": "机台 ID",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "ReplyTextItemID": 36,
+          "ItemType": 0,
+          "Title": "赛事报名",
+          "Content": "AGS·2024舞立方「东北赛区」「西北赛区」海选赛玩家报名",
+          "IsEnabled": true,
+          "DisplayType": 1,
+          "UrlType": 3,
+          "Url1": "https://web.shenghuayule.com/agsLeague/#/pages/user/signUp?category=502",
+          "Url2": "",
+          "SortID": 0,
+          "MachineType": 0,
+          "Places": "黑龙江省,辽宁省,吉林省,新疆维吾尔自治区,青海省,甘肃省,陕西省,宁夏回族自治区",
+          "NoValue": false,
+          "ContentText": "<a href='https://web.shenghuayule.com/agsLeague/#/pages/user/signUp?category=502&userId={0}&targetId=36&extra=fromReply'>AGS·2024舞立方「东北赛区」「西北赛区」海选赛玩家报名</a>"
+        }
+      ],
+      "responseFields": [
+        "ReplyTextItemID",
+        "ItemType",
+        "Title",
+        "Content",
+        "IsEnabled",
+        "DisplayType",
+        "UrlType",
+        "Url1",
+        "Url2",
+        "SortID",
+        "MachineType",
+        "Places",
+        "NoValue",
+        "ContentText"
+      ],
+      "responseType": "json",
+      "description": "登录机台后的公众号回复信息",
+      "danger": false,
+      "meta": {
+        "label": "机台参数",
+        "icon": "sliders",
+        "color": "#ff7ac8",
+        "order": 4,
+        "desc": "机台公众号参数"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200737741",
+      "sourceIndex": 60,
+      "order": 4
+    },
+    {
+      "id": "api-200762428",
+      "category": "Goods",
+      "categoryLabel": "商店",
+      "name": "获取 商店商品",
+      "title": "商店商品",
+      "method": "GET",
+      "path": "/api/Goods/GetGoodsList",
+      "auth": false,
+      "params": [
+        {
+          "name": "resourceType",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "资源类型",
+          "description": "1-VIP，2-金币，3-点券，4-队徽，5-光标速度，6-光标，7-皮肤，8-头像框，9-歌曲，10-谱面，11-衍生品，12-称号，113-奖励歌曲，14-高级通行证，15-扩展屏皮肤，16-判定字体，17-碎片，18-抽奖次数，19-边框，20-滑条。21-星券。22-宝箱，23-角色，24-槽位，101-其它实物，102-优惠券，103-游戏次数，104-代币，105-现金，106-手套，107-毛巾，108-T恤，109-钥匙扣，110-手腕，111-头箍",
+          "default": 6
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "200 响应为商品对象数组（schema 无 example）。数组元素字段：GoodsID, GoodsName, GoodsIntro, PicPath, ResourceIDs, Props, ResourceTypes, PriceOrigin, PriceSale, AccountItemType, AccountItemTypeText, SaleBeginTime, SaleEndTime, ExpireDuration, ExpireUnitType, ExpireUnitTypeText, BuyLimit, IsNew, IsEnabled, Level, MaxLimit, LimitPerPerson, LimitBeginTime, RankLimit, IsPurchased, ResourceNames, ResourceList(对象数组), GoodsPhotoList, SaleCount, MusicID, MusicLev, LikeCount, ResourceType, AudioUrl, LevelList, OwnerID, OwnerName, ClicksRatio, UserID, MusicSlotID, TagList, ListPrice, IsGood, HasShow。",
+      "danger": false,
+      "meta": {
+        "label": "商店",
+        "icon": "bag",
+        "color": "#c084fc",
+        "order": 5,
+        "desc": "商品、自制谱售卖与购买"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200762428",
+      "sourceIndex": 42,
+      "order": 5
+    },
+    {
+      "id": "api-200762619",
+      "category": "Goods",
+      "categoryLabel": "商店",
+      "name": "获取 商店自制谱",
+      "title": "商店自制谱",
+      "method": "GET",
+      "path": "/api/Goods/GetGoodsMusic",
+      "auth": false,
+      "params": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "关键词",
+          "description": "关键字,如果全部为数字则按ID搜索",
+          "default": ""
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "标签",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "语言",
+          "description": "1-国语，2-粤语，3-韩语，4-欧美，5-其他，留空-全部",
+          "default": 1
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "排序字段",
+          "description": "1-时间，2-价格，3-热度",
+          "default": 1
+        },
+        {
+          "name": "hasShow",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "hasShow",
+          "description": "是否有秀谱",
+          "default": false
+        },
+        {
+          "name": "isGood",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "isGood",
+          "description": "是否精选(-1为不限，1为仅精选)",
+          "default": null
+        },
+        {
+          "name": "ordertype",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "排序方向",
+          "description": "1-升序，2-降序",
+          "default": 2
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "List": [
+          {
+            "GoodsID": 552,
+            "GoodsName": "我会自己上厕所",
+            "GoodsIntro": "感谢放假君的授权！！来一起上厕所吧～",
+            "PicPath": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/music/468251_1640602710324_1.jpg",
+            "PriceOrigin": 1,
+            "PriceSale": 1,
+            "AccountItemType": 2,
+            "AccountItemTypeText": "金币",
+            "BuyLimit": 0,
+            "IsNew": false,
+            "IsEnabled": true,
+            "IsPurchased": false,
+            "LikeCount": 4309,
+            "MusicID": 3670,
+            "AudioUrl": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/music/468251_1640602600207_92511.mp3",
+            "ExpireDuration": 1,
+            "ExpireUnitType": 4,
+            "ExpireUnitTypeText": "1月",
+            "ResourceType": 10,
+            "LevelList": [
+              {
+                "MusicDataItemID": 3330,
+                "MusicID": 3670,
+                "MusicLev": 2,
+                "ReleaseDate": "2021-12-27 00:00:00",
+                "AddTime": "2021-12-27 18:56:44",
+                "UpdateTime": "2021-12-27 19:59:42",
+                "Status": 4,
+                "RefuseResult": "",
+                "IsFormal": true,
+                "MusicCombo": 1009,
+                "MusicLevel": 14,
+                "MusicLevNew": 14,
+                "LikeCount": 168,
+                "HateCount": 38,
+                "GoodsID": 0,
+                "GoodsIntro": null,
+                "PriceSale": 0,
+                "ExpireDuration": 0,
+                "ExpireUnitType": 0,
+                "ExpireUnitTypeText": "",
+                "IsOnSale": false
+              }
+            ],
+            "OwnerID": 468251,
+            "OwnerName": "Tank 清纯佳人夏缺缺",
+            "TagList": [
+              "交互",
+              "变速",
+              "娱乐"
+            ],
+            "ListPrice": [
+              {
+                "GoodsPriceID": 375,
+                "GoodsID": 552,
+                "ExpireUnitType": 2,
+                "ExpireDuration": 1,
+                "ValueGold": 1,
+                "ValueStarCoin": 0,
+                "ValueUnitType": 1,
+                "IsEnabled": true
+              },
+              {
+                "GoodsPriceID": -1,
+                "GoodsID": 552,
+                "ExpireUnitType": 4,
+                "ExpireDuration": 1,
+                "ValueGold": 26,
+                "ValueStarCoin": 0,
+                "ValueUnitType": 2,
+                "IsEnabled": true
+              },
+              {
+                "GoodsPriceID": -2,
+                "GoodsID": 552,
+                "ExpireUnitType": 6,
+                "ExpireDuration": 1,
+                "ValueGold": 182,
+                "ValueStarCoin": 0,
+                "ValueUnitType": 2,
+                "IsEnabled": true
+              }
+            ],
+            "IsGood": true,
+            "HasShow": false
+          }
+        ],
+        "RecordCount": 1
+      },
+      "responseFields": [],
+      "responseType": "json",
+      "description": "200 响应为 {List: 商品数组, RecordCount: integer}；List 保留 1 个元素，其 LevelList 由 3 项裁剪为 1 项。",
+      "danger": false,
+      "meta": {
+        "label": "商店",
+        "icon": "bag",
+        "color": "#c084fc",
+        "order": 5,
+        "desc": "商品、自制谱售卖与购买"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200762619",
+      "sourceIndex": 43,
+      "order": 5
+    },
+    {
+      "id": "api-200737444",
+      "category": "Goods",
+      "categoryLabel": "商店",
+      "name": "购买商品",
+      "title": "购买商品",
+      "method": "POST",
+      "path": "/api/Goods/BuyGoods",
+      "auth": true,
+      "params": [
+        {
+          "name": "goodsId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "商品 ID",
+          "description": "商品ID",
+          "default": null
+        },
+        {
+          "name": "receiverId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "接收者 ID",
+          "description": "为空则给自己购买",
+          "default": null
+        },
+        {
+          "name": "payType",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "支付方式",
+          "description": "请以官方客户端参数为准",
+          "default": null
+        },
+        {
+          "name": "amount",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "数量",
+          "description": "数量",
+          "default": 1
+        },
+        {
+          "name": "priceItemId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "价格档位 ID",
+          "description": "价格ID（与商品ID不匹配会关小黑屋）",
+          "default": null
+        },
+        {
+          "name": "itemType",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "商品类型",
+          "description": "请以官方客户端参数为准",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "文档未定义 requestBody，参数全部为 query。200 响应字段（schema，无 example）：MyOrderID(integer)、IsFinished(boolean)、Price(integer)、ExpiredMinutes(integer)、RequestJson(null)，均 required。",
+      "danger": true,
+      "meta": {
+        "label": "商店",
+        "icon": "bag",
+        "color": "#c084fc",
+        "order": 5,
+        "desc": "商品、自制谱售卖与购买"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200737444",
+      "sourceIndex": 44,
+      "order": 5
+    },
+    {
+      "id": "api-200763373",
+      "category": "Match",
+      "categoryLabel": "赛事",
+      "name": "获取 全民星记录",
+      "title": "全民星记录",
+      "method": "GET",
+      "path": "/api/Match/GetQuanMinSeasons",
+      "auth": true,
+      "params": [],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [
+        "MatchDefineID",
+        "MatchName",
+        "StartTime",
+        "StopTime",
+        "MatchTimeText",
+        "LevelPoint",
+        "LevelGrade",
+        "IsLast",
+        "IsCurrent",
+        "IsTopest"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "赛事",
+        "icon": "trophy",
+        "color": "#ffb347",
+        "order": 6,
+        "desc": "全民星与战队赛记录"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200763373",
+      "sourceIndex": 45,
+      "order": 6
+    },
+    {
+      "id": "api-251417513",
+      "category": "Match",
+      "categoryLabel": "赛事",
+      "name": "获取 战队赛记录",
+      "title": "战队赛记录",
+      "method": "GET",
+      "path": "/api/Match/GetMatchListByUser",
+      "auth": false,
+      "params": [
+        {
+          "name": "matchType",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "比赛类型",
+          "description": "不知道是啥",
+          "default": null
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "页码",
+          "description": "页码",
+          "default": 1
+        },
+        {
+          "name": "pageSize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "每页数量",
+          "description": "单页尺寸",
+          "default": 20
+        },
+        {
+          "name": "userId",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "玩家 ID",
+          "description": "舞立方ID",
+          "default": null
+        },
+        {
+          "name": "matchDefineID",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "赛事定义 ID",
+          "description": "1为旧版全民星对战对战，2为战队赛",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "赛事",
+        "icon": "trophy",
+        "color": "#ffb347",
+        "order": 6,
+        "desc": "全民星与战队赛记录"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-251417513",
+      "sourceIndex": 46,
+      "order": 6
+    },
+    {
+      "id": "api-200777783",
+      "category": "PlaceMatch",
+      "categoryLabel": "场地赛",
+      "name": "获取 场地比赛",
+      "title": "场地比赛",
+      "method": "GET",
+      "path": "/api/PlaceMatch/GetList",
+      "auth": true,
+      "params": [
+        {
+          "name": "status",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "状态",
+          "description": "3-未开始，5-进行中，7-已结束",
+          "default": 0
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        },
+        {
+          "name": "province",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "省份",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "city",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "城市",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "playerType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "玩家类型",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "List": [
+          {
+            "PlaceMatchID": 316,
+            "MachineID": "3399400332013666967",
+            "OrganizerID": 5302390,
+            "AddTime": "2024-08-01 15:28:27",
+            "PlayerType": 1,
+            "PartnerType": 0,
+            "AttendType": 1,
+            "BeginTime": "2024-08-11 14:30:00",
+            "PayType": 3,
+            "TeamID": 0,
+            "Gold": 0,
+            "Status": 3,
+            "RefuseResult": null,
+            "IsAwarded": false,
+            "AwardTime": null,
+            "OnlyPlayed": false,
+            "ProvinceAndCity": "浙江省 杭州市 萧山区",
+            "Address": null,
+            "PlaceName": "寻象游乐",
+            "UserName": "小爱",
+            "HeadimgURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/132/5302390_1704697811126.jpg",
+            "MusicList": null,
+            "RankList": null,
+            "UserList": null,
+            "BattleList": null,
+            "HasEnrolled": false,
+            "MachineType": 0
+          }
+        ],
+        "RecordCount": 4
+      },
+      "responseFields": [
+        "List[].PlaceMatchID",
+        "List[].MachineID",
+        "List[].OrganizerID",
+        "List[].AddTime",
+        "List[].PlayerType",
+        "List[].PartnerType",
+        "List[].AttendType",
+        "List[].BeginTime",
+        "List[].PayType",
+        "List[].TeamID",
+        "List[].Gold",
+        "List[].Status",
+        "List[].RefuseResult",
+        "List[].IsAwarded",
+        "List[].AwardTime",
+        "List[].OnlyPlayed",
+        "List[].ProvinceAndCity",
+        "List[].Address",
+        "List[].PlaceName",
+        "List[].UserName",
+        "List[].HeadimgURL",
+        "List[].MusicList",
+        "List[].RankList",
+        "List[].UserList",
+        "List[].BattleList",
+        "List[].HasEnrolled",
+        "List[].MachineType",
+        "RecordCount"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "场地赛",
+        "icon": "pin",
+        "color": "#ffb347",
+        "order": 6,
+        "desc": "线下场地比赛"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200777783",
+      "sourceIndex": 59,
+      "order": 6
+    },
+    {
+      "id": "api-200763488",
+      "category": "Topic",
+      "categoryLabel": "社区",
+      "name": "获取 话题圈列表",
+      "title": "话题圈列表",
+      "method": "GET",
+      "path": "/api/Topic/GetTopicList",
+      "auth": true,
+      "params": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        },
+        {
+          "name": "topictype",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "topictype",
+          "description": "1-公告，2-日常，3-攻略，4-成绩，5-招新",
+          "default": null
+        },
+        {
+          "name": "ordertype",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "排序方向",
+          "description": "1-升序，2-降序",
+          "default": 2
+        },
+        {
+          "name": "sorttype",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "sorttype",
+          "description": "0-推荐，1-发布时间，2-点赞量，3-最新回复",
+          "default": null
+        },
+        {
+          "name": "lastId",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "游标 ID",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "List": [
+          {
+            "TopicID": 365225,
+            "UserID": 1495010,
+            "UserName": "通川聚粮，伐舞之业当步步为营",
+            "HeadimgURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/132/1495010_1722675604807.jpg",
+            "AddTime": "2024-08-03 17:08:28",
+            "AddTimeText": "08-03 17:08",
+            "Content": "<p>舞立方战力理论值是多少，目前最高的人有多少</p>",
+            "VisitCount": 1,
+            "LikeCount": 1,
+            "ReplyCount": 0,
+            "ReplyForbidden": false,
+            "IsLiked": false,
+            "PhotoList": [],
+            "VideoCover": null,
+            "IsTop": false
+          }
+        ],
+        "RecordCount": 49621
+      },
+      "responseFields": [
+        "List",
+        "List[].TopicID",
+        "List[].UserID",
+        "List[].UserName",
+        "List[].HeadimgURL",
+        "List[].AddTime",
+        "List[].AddTimeText",
+        "List[].Content",
+        "List[].VisitCount",
+        "List[].LikeCount",
+        "List[].ReplyCount",
+        "List[].ReplyForbidden",
+        "List[].IsLiked",
+        "List[].PhotoList[].TopicPhotoID",
+        "List[].PhotoList[].TopicID",
+        "List[].PhotoList[].UserFileID",
+        "List[].PhotoList[].Url",
+        "List[].PhotoList[].Thumbnail",
+        "List[].PhotoList[].FileSize",
+        "List[].VideoCover",
+        "List[].IsTop",
+        "RecordCount"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "社区",
+        "icon": "chat",
+        "color": "#5eead4",
+        "order": 7,
+        "desc": "话题圈、点赞、发布与删除"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200763488",
+      "sourceIndex": 47,
+      "order": 7
+    },
+    {
+      "id": "api-200763658",
+      "category": "Topic",
+      "categoryLabel": "社区",
+      "name": "点赞 帖子/评论",
+      "title": "点赞 帖子/评论",
+      "method": "POST",
+      "path": "/api/Topic/LikeTopic",
+      "auth": true,
+      "params": [
+        {
+          "name": "topicId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "帖子 / 评论 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": " ",
+      "responseFields": [],
+      "responseType": "text",
+      "description": "",
+      "danger": true,
+      "meta": {
+        "label": "社区",
+        "icon": "chat",
+        "color": "#5eead4",
+        "order": 7,
+        "desc": "话题圈、点赞、发布与删除"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200763658",
+      "sourceIndex": 48,
+      "order": 7
+    },
+    {
+      "id": "api-200764051",
+      "category": "Topic",
+      "categoryLabel": "社区",
+      "name": "发布 帖子/评论",
+      "title": "发布 帖子/评论",
+      "method": "POST",
+      "path": "/api/Topic/AddTopic",
+      "auth": true,
+      "params": [],
+      "body": {
+        "contentType": "application/json",
+        "schemaType": "object",
+        "fields": [
+          {
+            "name": "Content",
+            "required": true,
+            "type": "string",
+            "description": "",
+            "label": "内容（支持 HTML）"
+          },
+          {
+            "name": "ParentID",
+            "required": true,
+            "type": "integer",
+            "description": "",
+            "label": "父级帖子 ID"
+          },
+          {
+            "name": "RefID",
+            "required": true,
+            "type": "integer",
+            "description": "",
+            "label": "引用 ID"
+          },
+          {
+            "name": "UserFileIDs",
+            "required": true,
+            "type": "array<string>",
+            "description": "",
+            "label": "图片文件 ID 列表"
+          }
+        ],
+        "requestExample": {
+          "Content": "<p>1</p>",
+          "ParentID": 356948,
+          "RefID": 0,
+          "UserFileIDs": []
+        }
+      },
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "text",
+      "description": "",
+      "danger": true,
+      "meta": {
+        "label": "社区",
+        "icon": "chat",
+        "color": "#5eead4",
+        "order": 7,
+        "desc": "话题圈、点赞、发布与删除"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200764051",
+      "sourceIndex": 49,
+      "order": 7
+    },
+    {
+      "id": "api-200764333",
+      "category": "Topic",
+      "categoryLabel": "社区",
+      "name": "删除 帖子/评论",
+      "title": "删除 帖子/评论",
+      "method": "POST",
+      "path": "/api/Topic/DeleteTopic",
+      "auth": true,
+      "params": [
+        {
+          "name": "topicId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "帖子 / 评论 ID",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "text",
+      "description": "",
+      "danger": true,
+      "meta": {
+        "label": "社区",
+        "icon": "chat",
+        "color": "#5eead4",
+        "order": 7,
+        "desc": "话题圈、点赞、发布与删除"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200764333",
+      "sourceIndex": 50,
+      "order": 7
+    },
+    {
+      "id": "api-200774486",
+      "category": "Team",
+      "categoryLabel": "战队",
+      "name": "获取 战队信息",
+      "title": "战队信息",
+      "method": "GET",
+      "path": "/api/Team/GetTeamInfo",
+      "auth": true,
+      "params": [
+        {
+          "name": "teamId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "战队 ID",
+          "description": "战队 ID",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "TeamID": 3195,
+        "TeamName": "窝是恁蝶",
+        "Logo": "https://userfiles.shenghuayule.com/team/502/logo/3195-898690-1695750717.png",
+        "AddTime": "2021-08-08 16:54:35",
+        "Intro": "欢迎来到窝是恁蝶战队！APP战队可以随意申请加入，欢迎！加入战队群加代理队长wx：“hutaomenherachan”或加豌豆副队：luobiyyds2200，无任何贡献要求，目前总贡献10000以上为精英成员，欢迎萌新或大佬们的到来！",
+        "TeamPoint": 6766491,
+        "TeamGold": 337947,
+        "TeamLv": 10,
+        "MaxMember": 700,
+        "CurrentCount": 237,
+        "TeamRank": 53,
+        "IsBelong": false,
+        "IsRequesting": false,
+        "UserInfo": {
+          "UserID": 0,
+          "HeadimgURL": null,
+          "UserName": null,
+          "MemberType": 0,
+          "MemberTypeText": "0",
+          "AddTime": null,
+          "PointTotal": 0,
+          "PointCurMonth": 0,
+          "LvRatio": 0,
+          "TeamID": 0,
+          "LastLeftTime": null,
+          "LeftEnoughTime": true
+        }
+      },
+      "responseFields": [
+        "TeamID",
+        "TeamName",
+        "Logo",
+        "AddTime",
+        "Intro",
+        "TeamPoint",
+        "TeamGold",
+        "TeamLv",
+        "MaxMember",
+        "CurrentCount",
+        "TeamRank",
+        "IsBelong",
+        "IsRequesting",
+        "UserInfo.UserID",
+        "UserInfo.HeadimgURL",
+        "UserInfo.UserName",
+        "UserInfo.MemberType",
+        "UserInfo.MemberTypeText",
+        "UserInfo.AddTime",
+        "UserInfo.PointTotal",
+        "UserInfo.PointCurMonth",
+        "UserInfo.LvRatio",
+        "UserInfo.TeamID",
+        "UserInfo.LastLeftTime",
+        "UserInfo.LeftEnoughTime"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "战队",
+        "icon": "shield",
+        "color": "#93c5fd",
+        "order": 8,
+        "desc": "战队资料、成员、贡献与排行"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200774486",
+      "sourceIndex": 51,
+      "order": 8
+    },
+    {
+      "id": "api-200774539",
+      "category": "Team",
+      "categoryLabel": "战队",
+      "name": "获取 战队成员列表",
+      "title": "战队成员列表",
+      "method": "GET",
+      "path": "/api/Team/GetTeamMemberList",
+      "auth": true,
+      "params": [
+        {
+          "name": "teamId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "战队 ID",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "orderby",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "排序字段",
+          "description": "按接口定义填写",
+          "default": 1
+        },
+        {
+          "name": "ordertype",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "排序方向",
+          "description": "1 升序 / 2 降序",
+          "default": 2
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        },
+        {
+          "name": "getPointCurMonth",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "getPointCurMonth",
+          "description": "",
+          "default": false
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "TeamMemberID": 84217,
+          "TeamID": 3195,
+          "UserID": 2370548,
+          "HeadimgURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/132/2370548_1721906219324.jpg",
+          "UserName": "我超 初音未来",
+          "MemberType": 1,
+          "MemberTypeText": "队长",
+          "AddTime": "2023-06-27 06:51:34",
+          "PointTotal": 168742,
+          "PointCurMonth": 2025,
+          "GoldTotal": 0,
+          "GoldCurMonth": 0,
+          "Sex": 2,
+          "Phone": null,
+          "Point": 0,
+          "Ticket": 0,
+          "Gold": 164793,
+          "LvRatio": 2081,
+          "IsVIP": false,
+          "LeftEnoughTime": false,
+          "LastLeftTime": null,
+          "LastAccess": "2024-08-03 16:00:56",
+          "LastAccessText": "今日"
+        }
+      ],
+      "responseFields": [
+        "TeamMemberID",
+        "TeamID",
+        "UserID",
+        "HeadimgURL",
+        "UserName",
+        "MemberType",
+        "MemberTypeText",
+        "AddTime",
+        "PointTotal",
+        "PointCurMonth",
+        "GoldTotal",
+        "GoldCurMonth",
+        "Sex",
+        "Phone",
+        "Point",
+        "Ticket",
+        "Gold",
+        "LvRatio",
+        "IsVIP",
+        "LeftEnoughTime",
+        "LastLeftTime",
+        "LastAccess",
+        "LastAccessText"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "战队",
+        "icon": "shield",
+        "color": "#93c5fd",
+        "order": 8,
+        "desc": "战队资料、成员、贡献与排行"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200774539",
+      "sourceIndex": 52,
+      "order": 8
+    },
+    {
+      "id": "api-200777518",
+      "category": "Team",
+      "categoryLabel": "战队",
+      "name": "获取 战队等级",
+      "title": "战队等级",
+      "method": "GET",
+      "path": "/api/Team/GetTeamLv",
+      "auth": true,
+      "params": [
+        {
+          "name": "teamId",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "战队 ID",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "TeamLv": 10,
+          "PointReduce": 5000,
+          "MaxMember": 700,
+          "ViceCaptainCount": 6,
+          "RequirePoint": 45000,
+          "RequireGold": 240000
+        }
+      ],
+      "responseFields": [
+        "TeamLv",
+        "PointReduce",
+        "MaxMember",
+        "ViceCaptainCount",
+        "RequirePoint",
+        "RequireGold"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "战队",
+        "icon": "shield",
+        "color": "#93c5fd",
+        "order": 8,
+        "desc": "战队资料、成员、贡献与排行"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200777518",
+      "sourceIndex": 53,
+      "order": 8
+    },
+    {
+      "id": "api-200777634",
+      "category": "Team",
+      "categoryLabel": "战队",
+      "name": "获取 战队金币贡献列表",
+      "title": "战队金币贡献列表",
+      "method": "GET",
+      "path": "/api/Team/GetContributionList",
+      "auth": true,
+      "params": [
+        {
+          "name": "orderby",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "排序字段",
+          "description": "0-成员，1-总捐献，2-当月捐献",
+          "default": 1
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "PointCurMonth": 0,
+          "UserID": 2370548,
+          "HeadimgURL": "https://dance-user-file.oss-cn-shanghai.aliyuncs.com/images/headimg/502/132/2370548_1721906219324.jpg",
+          "IsVIP": false,
+          "AddTime": "2023-06-27 06:51:34",
+          "LeftEnoughTime": false,
+          "LastAccessText": "超3个月",
+          "Ticket": 0,
+          "UserName": "我超 初音未来",
+          "Sex": 0,
+          "TeamMemberID": 84217,
+          "GoldCurMonth": 3528,
+          "MemberType": 1,
+          "Point": 0,
+          "PointTotal": 168742,
+          "LvRatio": 2081,
+          "Gold": 0,
+          "GoldTotal": 23528,
+          "Phone": null,
+          "MemberTypeText": "队长",
+          "LastAccess": null,
+          "TeamID": 3195,
+          "LastLeftTime": null
+        }
+      ],
+      "responseFields": [
+        "PointCurMonth",
+        "UserID",
+        "HeadimgURL",
+        "IsVIP",
+        "AddTime",
+        "LeftEnoughTime",
+        "LastAccessText",
+        "Ticket",
+        "UserName",
+        "Sex",
+        "TeamMemberID",
+        "GoldCurMonth",
+        "MemberType",
+        "Point",
+        "PointTotal",
+        "LvRatio",
+        "Gold",
+        "GoldTotal",
+        "Phone",
+        "MemberTypeText",
+        "LastAccess",
+        "TeamID",
+        "LastLeftTime"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "战队",
+        "icon": "shield",
+        "color": "#93c5fd",
+        "order": 8,
+        "desc": "战队资料、成员、贡献与排行"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200777634",
+      "sourceIndex": 54,
+      "order": 8
+    },
+    {
+      "id": "api-200777697",
+      "category": "Team",
+      "categoryLabel": "战队",
+      "name": "获取 战队账户明细",
+      "title": "战队账户明细",
+      "method": "GET",
+      "path": "/api/Team/GetTeamAccountDetail",
+      "auth": true,
+      "params": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [
+        "List[].GoodsName",
+        "List[].AccountDetailID",
+        "List[].ComeFromText",
+        "List[].DetailTime",
+        "List[].ReceiverHeadimgURL",
+        "List[].UserName",
+        "List[].AccountItemType",
+        "List[].RelateID",
+        "List[].HeadimgURL",
+        "List[].TeamID",
+        "List[].ReceiverID",
+        "List[].AccountValue",
+        "List[].ReceiverName",
+        "List[].UserID",
+        "List[].AccountItemTypeText",
+        "List[].ComeFrom",
+        "RecordCount"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "战队",
+        "icon": "shield",
+        "color": "#93c5fd",
+        "order": 8,
+        "desc": "战队资料、成员、贡献与排行"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200777697",
+      "sourceIndex": 55,
+      "order": 8
+    },
+    {
+      "id": "api-200777646",
+      "category": "Team",
+      "categoryLabel": "战队",
+      "name": "捐献战队金币",
+      "title": "捐献战队金币",
+      "method": "POST",
+      "path": "/api/Team/Contribute",
+      "auth": true,
+      "params": [
+        {
+          "name": "gold",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "金币数量",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "文档 200 响应 content type 为 */*，schema 为空对象",
+      "danger": true,
+      "meta": {
+        "label": "战队",
+        "icon": "shield",
+        "color": "#93c5fd",
+        "order": 8,
+        "desc": "战队资料、成员、贡献与排行"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200777646",
+      "sourceIndex": 56,
+      "order": 8
+    },
+    {
+      "id": "api-200777718",
+      "category": "Team",
+      "categoryLabel": "战队",
+      "name": "获取 战队月积分排行",
+      "title": "战队月积分排行",
+      "method": "GET",
+      "path": "/api/Team/GetTeamListByMonth",
+      "auth": false,
+      "params": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "List": [
+          {
+            "Ranking": 1,
+            "TeamID": 258,
+            "TeamName": "总是拍不队",
+            "Logo": "https://userfiles.shenghuayule.com/team/502/logo/258-544872-1608169238.png",
+            "Intro": "加入战队群请联系队长、副队、管理；精英考核在战队群里考核；【普通成员前缀·PBDx】【精英队员前缀·GREATx】；抖音可直接搜索队名；入队考核群：777022415；每月最低贡献4000积分；",
+            "TeamLv": 14,
+            "MaxMember": 1100,
+            "TeamPointMonth": 362447,
+            "CurrentCount": 1093
+          }
+        ],
+        "RecordCount": 0
+      },
+      "responseFields": [
+        "List[].Ranking",
+        "List[].TeamID",
+        "List[].TeamName",
+        "List[].Logo",
+        "List[].Intro",
+        "List[].TeamLv",
+        "List[].MaxMember",
+        "List[].TeamPointMonth",
+        "List[].CurrentCount",
+        "RecordCount"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "战队",
+        "icon": "shield",
+        "color": "#93c5fd",
+        "order": 8,
+        "desc": "战队资料、成员、贡献与排行"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200777718",
+      "sourceIndex": 57,
+      "order": 8
+    },
+    {
+      "id": "api-200777737",
+      "category": "Team",
+      "categoryLabel": "战队",
+      "name": "获取 战队总积分排行",
+      "title": "战队总积分排行",
+      "method": "GET",
+      "path": "/api/Team/GetTeamList",
+      "auth": false,
+      "params": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        }
+      ],
+      "body": null,
+      "responseExample": {
+        "List": [
+          {
+            "TeamID": 258,
+            "TeamName": "总是拍不队",
+            "Logo": "https://userfiles.shenghuayule.com/team/502/logo/258-544872-1608169238.png",
+            "Intro": "加入战队群请联系队长、副队、管理；精英考核在战队群里考核；【普通成员前缀·PBDx】【精英队员前缀·GREATx】；抖音可直接搜索队名；入队考核群：777022415；每月最低贡献4000积分；",
+            "TeamPoint": 150494178,
+            "TeamLv": 14,
+            "MaxMember": 1100,
+            "CurrentCount": 1092
+          }
+        ],
+        "RecordCount": 2697
+      },
+      "responseFields": [
+        "List[].TeamID",
+        "List[].TeamName",
+        "List[].Logo",
+        "List[].Intro",
+        "List[].TeamPoint",
+        "List[].TeamLv",
+        "List[].MaxMember",
+        "List[].CurrentCount",
+        "RecordCount"
+      ],
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "战队",
+        "icon": "shield",
+        "color": "#93c5fd",
+        "order": 8,
+        "desc": "战队资料、成员、贡献与排行"
+      },
+      "docUrl": "https://dancecube.apifox.cn/api-200777737",
+      "sourceIndex": 58,
+      "order": 8
+    },
+    {
+      "id": "api-topic-replies",
+      "category": "Topic",
+      "categoryLabel": "社区",
+      "name": "帖子回复列表",
+      "title": "帖子回复列表",
+      "method": "GET",
+      "path": "/api/Topic/GetReplies",
+      "auth": true,
+      "params": [
+        {
+          "name": "topicId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "帖子 ID",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "页码",
+          "description": "",
+          "default": 1
+        },
+        {
+          "name": "pagesize",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "每页数量",
+          "description": "",
+          "default": 20
+        }
+      ],
+      "body": null,
+      "responseType": "json",
+      "description": "话题帖子的回复列表",
+      "danger": false,
+      "meta": {
+        "label": "社区",
+        "icon": "chat",
+        "color": "#5eead4",
+        "order": 7,
+        "desc": "话题圈、点赞、发布与删除"
+      },
+      "docUrl": "https://dancecube.apifox.cn/",
+      "sourceIndex": 999,
+      "order": 7
+    },
+    {
+      "id": "api-user-change-speed",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "修改音符速度",
+      "title": "修改音符速度",
+      "method": "PUT",
+      "path": "/api/User/ChangeSpeed",
+      "auth": true,
+      "params": [
+        {
+          "name": "speed",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "速度值",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/",
+      "sourceIndex": 998,
+      "order": 1
+    },
+    {
+      "id": "api-user-change-setting",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "修改基础设置",
+      "title": "修改基础设置",
+      "method": "PUT",
+      "path": "/api/User/ChangeSetting",
+      "auth": true,
+      "params": [
+        {
+          "name": "strictMode",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "strictMode",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "judgeTip",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "judgeTip",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "mirrorModeVal",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "mirrorModeVal",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "resultPush",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "resultPush",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "resultPushPic1",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "resultPushPic1",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "resultPushPic2",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "resultPushPic2",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "resultPushPic3",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "resultPushPic3",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "offsetAutoAdjust",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "offsetAutoAdjust",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "privacyLevel",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "privacyLevel",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "Brightness",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "Brightness",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "TipsType",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "TipsType",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/",
+      "sourceIndex": 998,
+      "order": 1
+    },
+    {
+      "id": "api-user-change-setting-new",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "修改进阶设置",
+      "title": "修改进阶设置",
+      "method": "POST",
+      "path": "/api/User/ChangeSettingNew",
+      "auth": true,
+      "params": [
+        {
+          "name": "paramType",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "参数类型",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "in": "query",
+          "required": true,
+          "type": "string",
+          "label": "参数值",
+          "description": "",
+          "default": ""
+        }
+      ],
+      "body": null,
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/",
+      "sourceIndex": 998,
+      "order": 1
+    },
+    {
+      "id": "api-user-save-music-selection",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "保存机台显示自制谱",
+      "title": "保存机台显示自制谱",
+      "method": "POST",
+      "path": "/api/User/SaveMyMusicSelection",
+      "auth": true,
+      "params": [],
+      "body": null,
+      "responseType": "text",
+      "description": "提交需要在机台显示的 MusicID 数组",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/",
+      "sourceIndex": 997,
+      "order": 1
+    },
+    {
+      "id": "api-user-music-select-list",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取机台显示列表",
+      "title": "获取机台显示列表",
+      "method": "GET",
+      "path": "/api/User/GetMyMusicForSelect",
+      "auth": true,
+      "params": [],
+      "body": null,
+      "responseType": "json",
+      "description": "获取自制谱机台显示选择状态",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "https://dancecube.apifox.cn/",
+      "sourceIndex": 996,
+      "order": 1
+    },
+    {
+      "id": "api-release-music",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "上架/下架自制谱",
+      "title": "上架/下架自制谱",
+      "method": "POST",
+      "path": "/api/MusicData/ReleaseMusic",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "MusicID",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "onSale",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "label": "是否上架",
+          "description": "",
+          "default": false
+        },
+        {
+          "name": "price",
+          "in": "query",
+          "required": false,
+          "type": "number",
+          "label": "价格",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "expireDuration",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "有效期长度",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "expireUnitType",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "有效期单位",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "musicIntro",
+          "in": "query",
+          "required": false,
+          "type": "string",
+          "label": "介绍",
+          "description": "",
+          "default": ""
+        },
+        {
+          "name": "musicLev",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "难度",
+          "description": "",
+          "default": null
+        }
+      ],
+      "body": null,
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#5eead4",
+        "order": 3,
+        "desc": "官方曲库与谱面详情"
+      },
+      "docUrl": "https://dancecube.apifox.cn/",
+      "sourceIndex": 995,
+      "order": 3
+    },
+    {
+      "id": "api-set-music-onsale",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "设置谱面上架状态",
+      "title": "设置谱面上架状态",
+      "method": "PUT",
+      "path": "/api/MusicData/SetMusicOnSale",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "MusicID",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "onSale",
+          "in": "query",
+          "required": true,
+          "type": "boolean",
+          "label": "是否上架",
+          "description": "",
+          "default": false
+        }
+      ],
+      "body": null,
+      "responseType": "json",
+      "description": "",
+      "danger": false,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#5eead4",
+        "order": 3,
+        "desc": "官方曲库与谱面详情"
+      },
+      "docUrl": "https://dancecube.apifox.cn/",
+      "sourceIndex": 994,
+      "order": 3
+    }
+  ]
+}

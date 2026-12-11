@@ -1,6 +1,6 @@
-﻿{
+{
   "name": "lingyun-dancecube-tools",
-  "version": "1.7.18",
+  "version": "1.10.18",
   "private": true,
   "description": "灵韵 · 舞立方工具箱 —— 玩家 / 谱面 / 排行 / 战队 / 机台与谱师工具",
   "type": "module",
@@ -13,14 +13,30 @@
   "engines": {
     "node": ">=18.17"
   },
-  "keywords": ["dancecube", "舞立方", "谱师", "toolkit"],
-  "license": "MIT"
+  "keywords": [
+    "dancecube",
+    "舞立方",
+    "谱师",
+    "toolkit"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@audio/decode-aac": "^1.6.0",
+    "@audio/decode-flac": "^2.0.0",
+    "@audio/decode-mp3": "^1.3.1",
+    "@audio/decode-mp4": "^1.3.1",
+    "@audio/decode-opus": "^1.3.3",
+    "@audio/decode-vorbis": "^1.3.4",
+    "@audio/decode-wav": "^2.0.1",
+    "@audio/encode-flac": "^1.4.4",
+    "@audio/encode-mp3": "^2.0.2",
+    "@audio/encode-ogg": "^1.3.2",
+    "@audio/encode-wav": "^1.5.4",
+    "bmp-js": "^0.1.0",
+    "busboy": "^1.6.0",
+    "jpeg-js": "^0.4.4",
+    "jszip": "^3.10.1",
+    "omggif": "^1.0.10",
+    "pngjs": "^7.0.0"
+  }
 }
-
-
-
-
-
-
-
-

@@ -3,9 +3,7 @@ import {
   esc, icon, badge, num, toast, pageHead, emptyState, errorState, loadingBlock,
   openModal, confirmDialog, setButtonLoading, notice, pagination, sectionHead, avatar,
 } from '../ui.js';
-import { openChartDetail, openRankModal } from './charts.js';
-import { openChartPreview } from '../chart-preview.js';
-import { levelPillsHtml } from '../levels.js';
+import { chartSongRow, bindChartSongRows } from './charts.js';
 
 const RESOURCE_TYPES = [
   { value: '', label: '全部商品' }, { value: 1, label: 'VIP' }, { value: 2, label: '金币' },
@@ -29,32 +27,6 @@ const ORDERS = [
 function priceText(item) {
   const value = item.PriceSale ?? item.PriceOrigin;
   return `${value == null ? '—' : num(value)} ${item.AccountItemTypeText || '金币'}`;
-}
-
-function shopSongRow(item) {
-  const id = item.MusicID || item.GoodsID;
-  const name = item.GoodsName || item.Name || `谱面 ${id}`;
-  const cover = item.PicPath || item.Cover || '';
-  const artist = item.OwnerName || item.ArtistName || '未知作者';
-  return `<div class="shop-song-row" data-chart-id="${esc(id)}" data-chart-name="${esc(name)}">
-    <div class="shop-song-cover">${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : icon('disc')}</div>
-    <div class="shop-song-main">
-      <div class="shop-song-top">
-        <div class="shop-song-name">${esc(name)}</div>
-      </div>
-      <div class="shop-song-meta"><span>${esc(artist)}</span>${item.BPM ? `<span>BPM ${esc(item.BPM)}</span>` : ''}</div>
-      <div class="shop-song-bottom">
-        <div class="shop-song-levels">${levelPillsHtml(item)}</div>
-        <span class="shop-song-price">${esc(priceText(item))}</span>
-      </div>
-      <div class="shop-song-actions">
-        <button class="btn btn--soft btn--xs" data-shop-preview="${esc(id)}">${icon('play')}预览</button>
-        <button class="btn btn--soft btn--xs" data-shop-fav="${esc(id)}">${icon('heart')}收藏</button>
-        <button class="btn btn--primary btn--xs shop-song-buy" data-shop-buy="${esc(id)}">${icon('bag')}购买</button>
-        <button class="btn btn--soft btn--xs" data-shop-rank="${esc(id)}">${icon('trophy')}排行</button>
-      </div>
-    </div>
-  </div>`;
 }
 
 function goodsCard(item) {
@@ -204,38 +176,8 @@ export async function render(view, ctx) {
       customPage += 1;
       customHasMore = customItems.length < total && list.length > 0;
       if (!customItems.length) { grid.innerHTML = emptyState('没有找到自制谱', '换一个关键词或筛选条件。', '', 'disc'); if (sentinel) sentinel.innerHTML = ''; return; }
-      grid.innerHTML = `<div class="shop-song-list">${customItems.map(shopSongRow).join('')}</div><div class="fs-11 faint" style="margin-top:10px">已加载 ${num(customItems.length)} / ${num(total)} 个自制谱</div>`;
-      grid.querySelectorAll('.shop-song-row').forEach((card) => {
-        const open = () => openChartDetail(card.dataset.chartId, { name: card.dataset.chartName, type: 'custom' }, ctx);
-        card.addEventListener('click', open);
-        card.querySelector('[data-shop-buy]')?.addEventListener('click', (event) => {
-          event.stopPropagation();
-          open();
-        });
-        card.querySelector('[data-shop-preview]')?.addEventListener('click', (event) => {
-          event.stopPropagation();
-          openChartPreview(card.dataset.chartId, { name: card.dataset.chartName, ctx });
-        });
-        card.querySelector('[data-shop-fav]')?.addEventListener('click', async (event) => {
-          event.stopPropagation();
-          if (!ctx.requireLogin('收藏谱面需要先登录')) return;
-          const btn = event.currentTarget;
-          setButtonLoading(btn, true, '收藏中');
-          try {
-            await api.call('api-200782772', { musicId: card.dataset.chartId });
-            toast('已加入收藏', 'success');
-          } catch (err) {
-            toast(err.message, 'error');
-          } finally {
-            setButtonLoading(btn, false);
-          }
-        });
-        card.querySelector('[data-shop-rank]')?.addEventListener('click', (event) => {
-          event.stopPropagation();
-          const item = customItems.find((entry) => String(entry.MusicID || entry.GoodsID) === String(card.dataset.chartId));
-          openRankModal(card.dataset.chartId, item || null, { name: card.dataset.chartName });
-        });
-      });
+      grid.innerHTML = `<div class="shop-song-list">${customItems.map((item) => chartSongRow(item, 'custom')).join('')}</div><div class="fs-11 faint" style="margin-top:10px">已加载 ${num(customItems.length)} / ${num(total)} 个自制谱</div>`;
+      bindChartSongRows(grid, customItems, ctx, 'custom');
       if (sentinel) {
         sentinel.innerHTML = customHasMore
           ? `<div class="loading-inline"><span class="spinner"></span>继续上滑加载更多</div>`

@@ -24,6 +24,7 @@ import {
 import { CoverLibrary } from './lib/cover-library.js';
 import { SocialStore } from './lib/social.js';
 import { DEFAULT_BANNED_WORDS, findViolation, normalizeBannedWords } from './lib/moderation.js';
+import { createToolbox } from './lib/toolbox.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -37,6 +38,7 @@ const endpointMap = new Map(spec.endpoints.map((e) => [e.id, e]));
 const sessions = new SessionStore(DATA);
 const coverLibrary = new CoverLibrary(path.join(DATA, 'official-covers.json'));
 const social = new SocialStore(DATA);
+const toolbox = createToolbox({ dataDir: DATA });
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -772,6 +774,9 @@ const server = http.createServer(async (req, res) => {
   const method = req.method || 'GET';
 
   try {
+    if (pathname === '/api/tools/limits' || pathname.startsWith('/api/tools/')) {
+      return await toolbox.handle(req, res, url);
+    }
     if (pathname === '/api/health') return await handleHealth(res, url.searchParams.get('force') === '1');
     if (pathname === '/api/app-version' && method === 'GET') {
       let info = { version: '1.0.0', minVersion: '1.0.0', downloadUrl: '/download/lingyuntools.apk', notes: '' };

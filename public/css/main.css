@@ -2733,3 +2733,142 @@ body.world-chat-active .world-login { flex: 0 0 auto; }
   .chart-preview__hud span:last-child { display: none; }
 }
 
+
+/* ---------- 谱师工具 ---------- */
+.toolkit { display: flex; flex-direction: column; gap: 12px; }
+.toolkit__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 2px;
+}
+.toolkit__bar-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 800; color: var(--text-soft);
+}
+.toolkit__bar-title .ico { width: 16px; height: 16px; color: var(--lime); }
+.toolkit__bar-meta {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+  color: var(--faint); white-space: nowrap;
+}
+
+.toolkit__grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px;
+}
+.toolkit-card {
+  display: flex; align-items: flex-start; gap: 12px;
+  color: inherit; text-decoration: none;
+}
+.toolkit-card__icon {
+  width: 42px; height: 42px; flex: none; border-radius: 13px;
+  display: grid; place-items: center;
+  color: var(--lime); background: var(--lime-soft);
+  border: 1px solid rgba(182, 255, 59, 0.18);
+}
+.toolkit-card__icon .ico { width: 20px; height: 20px; }
+.toolkit-card__body { min-width: 0; flex: 1; }
+.toolkit-card__title { font-size: 13.5px; font-weight: 800; }
+.toolkit-card__desc { margin-top: 3px; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+.toolkit-card__tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.toolkit-card__tags .chip { height: 22px; padding: 0 8px; font-size: 9.5px; }
+.toolkit-card__arrow { flex: none; color: var(--faint); }
+.toolkit-card__arrow .ico { width: 15px; height: 15px; }
+.toolkit-card--dev { opacity: 0.78; }
+
+.toolkit__empty {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 52px 24px; text-align: center;
+  border-style: dashed;
+}
+.toolkit__empty::before {
+  content: ""; position: absolute; left: 50%; top: -140px;
+  width: 420px; height: 300px; transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(182, 255, 59, 0.12), transparent 70%);
+  pointer-events: none;
+}
+.toolkit__badge { position: relative; z-index: 1; }
+.toolkit__empty-icon {
+  position: relative; z-index: 1;
+  width: 62px; height: 62px; border-radius: 19px;
+  display: grid; place-items: center; margin-top: 2px;
+  color: var(--lime); background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.toolkit__empty-icon .ico { width: 28px; height: 28px; }
+.toolkit__empty-title { position: relative; z-index: 1; font-size: 16px; font-weight: 900; letter-spacing: -0.01em; }
+.toolkit__empty-desc {
+  position: relative; z-index: 1;
+  max-width: 430px; font-size: 11.5px; line-height: 1.8; color: var(--muted);
+}
+.toolkit__empty-actions {
+  position: relative; z-index: 1;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px;
+}
+
+@media (max-width: 700px) {
+  .toolkit__empty { padding: 36px 16px; gap: 8px; }
+  .toolkit__empty-title { font-size: 15px; }
+  .toolkit__empty-desc { font-size: 11px; }
+  .toolkit__empty-icon { width: 54px; height: 54px; border-radius: 16px; }
+  .toolkit__empty-icon .ico { width: 24px; height: 24px; }
+}
+
+/* ---------- 谱面库 · 商店样式列表 ---------- */
+.shop-song-price--muted { color: var(--faint); font-weight: 700; }
+.chart-song-row { transition: border-color 0.18s var(--ease), background 0.18s var(--ease); }
+.chart-song-row:hover { border-color: var(--line-strong); background: var(--surface-3); }
+.chart-song-row:focus-visible { outline: 2px solid rgba(182, 255, 59, 0.45); outline-offset: 2px; }
+.chart-song-row .shop-song-meta .ico { width: 9px; height: 9px; vertical-align: -1px; }
+
+.chart-song-row .shop-song-meta { align-items: center; }
+.shop-song-like { display: inline-flex; align-items: center; gap: 3px; flex: none; color: var(--muted); font-family: var(--mono); }
+.shop-song-like .ico { flex: none; }
+
+/* ---------- 谱师工具运行页 ---------- */
+.tool-runner { display: flex; flex-direction: column; gap: 14px; }
+.tool-runner__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.tool-runner__form { display: flex; flex-direction: column; gap: 14px; }
+.tool-upload { cursor: pointer; transition: border-color 0.18s, background 0.18s; }
+.tool-upload:hover, .tool-upload.is-drag { border-color: rgba(182, 255, 59, 0.55); background: var(--lime-soft); }
+.tool-upload b { font-size: 13px; color: var(--text-soft); }
+.tool-upload span { font-size: 10.5px; color: var(--faint); }
+.tool-files:empty { display: none; }
+.tool-file {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2);
+}
+.tool-file--multi { align-items: flex-start; }
+.tool-file__preview { width: 68px; height: 68px; object-fit: cover; border-radius: 9px; flex: none; border: 1px solid var(--line); }
+.tool-file__meta { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.tool-file__meta b { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool-file__meta span, .tool-file__meta small { font-size: 10px; color: var(--faint); }
+.tool-file__meta small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tool-options--mc { grid-template-columns: minmax(130px, 0.8fr) minmax(110px, 0.6fr) auto; align-items: end; }
+.tool-check { height: 42px; display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: var(--text-soft); white-space: nowrap; }
+.tool-check input { accent-color: var(--lime); }
+.tool-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tool-extra .input { height: 34px; padding-top: 6px; font-size: 10px; }
+.tool-runner__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tool-status { margin-top: 14px; display: none; align-items: center; gap: 8px; font-size: 11.5px; line-height: 1.6; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); }
+.tool-status:not(:empty) { display: flex; }
+.tool-status--success { color: var(--lime); border-color: rgba(182, 255, 59, 0.2); background: var(--lime-soft); }
+.tool-status--error { color: var(--red); border-color: rgba(255, 100, 115, 0.25); background: rgba(255, 100, 115, 0.06); }
+.tool-status .spinner { width: 14px; height: 14px; flex: none; }
+.tool-result { margin-top: 14px; padding: 14px; border: 1px solid rgba(182, 255, 59, 0.22); border-radius: 14px; background: var(--lime-soft); display: flex; flex-direction: column; gap: 12px; }
+.tool-result__head { display: flex; align-items: center; gap: 10px; }
+.tool-result__icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--lime); color: #0a0f08; flex: none; }
+.tool-result__icon .ico { width: 17px; height: 17px; }
+.tool-result__name { font-size: 12.5px; font-weight: 800; overflow-wrap: anywhere; }
+.tool-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px 14px; }
+.tool-summary__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; color: var(--muted); border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
+.tool-summary__row b { color: var(--text-soft); font-family: var(--mono); font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.tool-more { padding-top: 6px; display: flex; flex-direction: column; gap: 10px; }
+.tool-more__links { display: flex; gap: 6px; flex-wrap: wrap; }
+.tool-more__links .chip { text-decoration: none; }
+@media (max-width: 700px) {
+  .tool-options--mc { grid-template-columns: 1fr 1fr; }
+  .tool-check { grid-column: 1 / -1; height: auto; }
+  .tool-extra { grid-template-columns: 1fr; }
+  .tool-file__preview { width: 54px; height: 54px; }
+  .tool-summary { grid-template-columns: 1fr 1fr; }
+}

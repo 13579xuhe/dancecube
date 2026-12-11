@@ -41,7 +41,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 public class MainActivity extends Activity {
-    private static final String APP_URL = "https://dancecube.mczdly.cn/?app=1&v=1.7.18";
+    private static final String APP_URL = "https://dancecube.mczdly.cn/?app=1&v=1.10.18";
     private static final int REQ_PERMISSIONS = 1001;
     private static final int REQ_FILE = 1002;
 

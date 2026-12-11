@@ -10,6 +10,8 @@
   const levelLabelEl = $('levelLabel');
   const levelMenu = $('levelMenu');
   const playBtn = $('play');
+  const fpsBadge = $('fpsBadge');
+  const fpsLive = $('fpsLive');
   const speedInput = $('speed');
   const speedValue = $('speedValue');
   const volumeInput = $('volume');
@@ -21,6 +23,8 @@
   const P = window.DCPreview;
   const F = window.DCFormats;
   const musicId = new URLSearchParams(location.search).get('musicId');
+  // 打击音效（噪声 / click / thump）的基础音量倍数
+  const HIT_SOUND_BOOST = 3;
 
   let detail = null;
   let chartFiles = [];
@@ -37,6 +41,12 @@
   let playing = false;
   let raf = 0;
   let lastUi = 0;
+  let targetFps = 60;
+  let actualFps = 0;
+  let drawClock = 0;
+  let fpsSampleStart = 0;
+  let fpsSampleFrames = 0;
+  let lowFpsWindows = 0;
   let loadingToken = 0;
   let width = 1;
   let height = 1;
@@ -359,7 +369,7 @@
       filter.frequency.setValueAtTime(1400, now);
       filter.Q.value = 0.7;
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.42, now + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.42 * HIT_SOUND_BOOST, now + 0.002);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
       source.connect(filter).connect(gain).connect(output);
       source.start(now);
@@ -371,7 +381,7 @@
     click.frequency.setValueAtTime(2400, now);
     click.frequency.exponentialRampToValueAtTime(1100, now + 0.035);
     clickGain.gain.setValueAtTime(0.0001, now);
-    clickGain.gain.exponentialRampToValueAtTime(0.3, now + 0.002);
+    clickGain.gain.exponentialRampToValueAtTime(0.3 * HIT_SOUND_BOOST, now + 0.002);
     clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
     click.connect(clickGain).connect(output);
     click.start(now);
@@ -382,7 +392,7 @@
     thump.frequency.setValueAtTime(190, now);
     thump.frequency.exponentialRampToValueAtTime(72, now + 0.08);
     thumpGain.gain.setValueAtTime(0.0001, now);
-    thumpGain.gain.exponentialRampToValueAtTime(0.26, now + 0.003);
+    thumpGain.gain.exponentialRampToValueAtTime(0.26 * HIT_SOUND_BOOST, now + 0.003);
     thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
     thump.connect(thumpGain).connect(output);
     thump.start(now);
@@ -411,11 +421,62 @@
     soundLast = time;
   }
 
+  function paintFps() {
+    if (fpsBadge) {
+      fpsBadge.textContent = `${targetFps} FPS`;
+      fpsBadge.title = actualFps > 0
+        ? `目标 ${targetFps} FPS · 实际 ${actualFps.toFixed(0)} FPS`
+        : `目标 ${targetFps} FPS`;
+    }
+    if (fpsLive) {
+      const live = playing && actualFps > 0;
+      fpsLive.textContent = live ? `实时 ${Math.round(actualFps)} FPS` : '-- FPS';
+      fpsLive.style.color = live && actualFps < targetFps * 0.8 ? 'var(--amber, #ffc857)' : 'var(--lime)';
+      fpsLive.title = live ? `实时 ${actualFps.toFixed(0)} FPS · 目标 ${targetFps} FPS` : '实时帧率';
+    }
+  }
+
+  function setTargetFps(value, persist = true) {
+    const next = window.DCFps?.normalize ? window.DCFps.normalize(value) : Math.round(Number(value) || 60);
+    targetFps = Math.max(30, Math.min(240, next || 60));
+    if (persist) window.DCFps?.store?.(targetFps);
+    paintFps();
+  }
+
   function loop(ts) {
     if (!playing) return;
     const current = audio ? Number(audio.currentTime) || 0 : 0;
     playDueKeySounds(current);
-    draw();
+
+    const interval = 1000 / targetFps;
+    if (!drawClock) drawClock = ts;
+    if (ts >= drawClock - 0.5) {
+      draw();
+      fpsSampleFrames += 1;
+      drawClock += interval;
+      if (drawClock < ts) drawClock = ts + interval;
+    }
+
+    if (!fpsSampleStart) fpsSampleStart = ts;
+    if (ts - fpsSampleStart >= 250) {
+      const sample = (fpsSampleFrames * 1000) / (ts - fpsSampleStart);
+      actualFps = actualFps > 0 ? actualFps * 0.45 + sample * 0.55 : sample;
+      fpsSampleFrames = 0;
+      fpsSampleStart = ts;
+      if (sample < targetFps * 0.8) lowFpsWindows += 1;
+      else lowFpsWindows = 0;
+      // 连续 4 个采样窗口（约 1 秒）低于目标，自动降档，避免高帧率掉到低帧率时反复卡顿。
+      if (lowFpsWindows >= 4 && targetFps > 30) {
+        const next = Math.max(30, Math.round(actualFps / 5) * 5);
+        if (next < targetFps) {
+          setTargetFps(next);
+          drawClock = ts + 1000 / targetFps;
+          lowFpsWindows = 0;
+        }
+      }
+      paintFps();
+    }
+
     if (ts - lastUi > 100) {
       lastUi = ts;
       updateUi();
@@ -426,6 +487,12 @@
   function startLoop() {
     cancelAnimationFrame(raf);
     lastUi = 0;
+    drawClock = 0;
+    actualFps = 0;
+    fpsSampleStart = 0;
+    fpsSampleFrames = 0;
+    lowFpsWindows = 0;
+    paintFps();
     raf = requestAnimationFrame(loop);
   }
 
@@ -435,6 +502,8 @@
       audio.pause();
       playing = false;
       cancelAnimationFrame(raf);
+      actualFps = 0;
+      paintFps();
       syncSoundCursor(Number(audio.currentTime) || 0);
       draw();
       updateUi();
@@ -517,7 +586,7 @@
 
       audio = new Audio(audioFile.Url);
       audio.preload = 'auto';
-      audio.volume = 0.75;
+      audio.volume = 0.5; // 给打击音效留出动态范围，避免音乐盖住打击声
       audio.addEventListener('loadedmetadata', () => {
         progress.disabled = false;
         updateUi();
@@ -564,9 +633,7 @@
   volumeInput.addEventListener('input', () => {
     soundVolume = clamp(Number(volumeInput.value) / 100, 0, 2);
     volumeValue.textContent = String(Math.round(soundVolume * 100));
-    if (soundBus && audioCtx) {
-      soundBus.gain.setTargetAtTime(0.92 * soundVolume, audioCtx.currentTime, 0.01);
-    }
+    if (soundBus) soundBus.gain.value = 0.92 * soundVolume;
   });
   progress.addEventListener('input', () => {
     if (!audio) return;
@@ -579,6 +646,15 @@
   });
   speedValue.textContent = Number(speedInput.value).toFixed(1);
   volumeValue.textContent = String(Math.round(soundVolume * 100));
+
+  const cachedFps = window.DCFps?.cached?.();
+  if (cachedFps) {
+    setTargetFps(cachedFps, false);
+  } else if (window.DCFps?.detect) {
+    window.DCFps.detect({ duration: 700 }).then((fps) => setTargetFps(fps, true)).catch(() => paintFps());
+  } else {
+    setTargetFps(60, false);
+  }
 
   const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => draw()) : null;
   resizeObserver?.observe($('stage'));

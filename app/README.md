@@ -1,4 +1,4 @@
-﻿# 灵韵工具箱 Android App
+# 灵韵工具箱 Android App
 
 APK 下载地址：
 
@@ -10,15 +10,15 @@ https://dancecube.mczdly.cn/download/lingyuntools.apk
 
 - 应用名：灵韵
 - 包名：`cn.mczdly.lingyun`
-- versionName：`1.7.18`
-- versionCode：`17`
+- versionName：`1.10.18`
+- versionCode：`20`
 - 最低 Android：7.0（API 24）
 - 目标 Android：15（API 35）
 
 App 本质是加载线上站点的 Android WebView 容器：
 
 ```text
-https://dancecube.mczdly.cn/?app=1&v=1.7.18
+https://dancecube.mczdly.cn/?app=1&v=1.10.18
 ```
 
 因此修改网页后不需要重新发 APK，只有修改壳层、权限或强制更新逻辑时才需要重新打包。
@@ -42,10 +42,10 @@ Android 首次启动会弹出摄像头和定位授权。
 
 ```json
 {
-  "version": "1.7.18",
-  "minVersion": "1.7.18",
+  "version": "1.10.18",
+  "minVersion": "1.10.18",
   "downloadUrl": "/download/lingyuntools.apk",
-  "notes": "1.7.18：谱面预览使用 DanceCube Studio 的 DCPreview / DCCore 引擎；贴图保持 look.html 原版；谱面文件取 FileType=1，变速文件取 FileType=5，并按 MusicLev 等级匹配对应谱面；支持 32,10 / 33,1 / 32,-1 等变倍与反向流速，变速与光标速度独立；起止拍相同的假长条只显示一个长条头；Note 固定 1.20x；难度选项为按钮上方小弹层；打击音效增强；Key 音量 0~200，默认 100；速度 1~10 含 6.4 / 7.5 / 8.5 / 9.5；播放从 0:00 立即开始。"
+  "notes": "1.10.18：谱师工具新增图片剪裁、MC/MCZ 转 TXT、音频格式转换、ZIP 合并、NCM 转换；全部由服务端处理；新增上传大小、数量、频率、并发、超时、图片像素、音频时长与 ZIP 解压限制；处理完成或失败后自动删除临时文件。"
 }
 ```
 
@@ -59,7 +59,7 @@ App 启动 URL 带 `app=1&v=当前版本`，如果 `v` 小于 `minVersion`，网
    - `android:versionCode` 加 1
    - `android:versionName` 改成新版本号
 2. 修改 `app/android/src/cn/mczdly/lingyun/MainActivity.java`：
-   - `APP_URL` 中的 `v=1.7.18` 改成新版本号
+   - `APP_URL` 中的 `v=1.10.18` 改成新版本号
 3. 重新编译、签名，输出到：
    ```text
    public/download/lingyuntools.apk

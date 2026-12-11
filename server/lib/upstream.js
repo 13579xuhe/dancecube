@@ -1,4 +1,4 @@
-﻿import crypto from 'node:crypto';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -9,7 +9,7 @@ export const config = {
   upstream: UPSTREAM,
   timeout: TIMEOUT,
   appName: '灵韵舞立方工具箱',
-  version: '1.7.18',
+  version: '1.10.18',
 };
 
 /** 官方接口返回的内容可能是 JSON / 文本 / 图片，这里统一归一化。 */

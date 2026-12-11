@@ -9,6 +9,7 @@ import * as machines from './pages/machines.js';
 import * as community from './pages/community.js';
 import * as team from './pages/team.js';
 import * as maker from './pages/maker.js';
+import * as toolkit from './pages/toolkit.js';
 import * as login from './pages/login.js';
 import * as about from './pages/about.js';
 import * as admin from './pages/admin.js';
@@ -23,6 +24,7 @@ const ROUTES = {
   community: { page: community, label: '社区', kicker: 'COMMUNITY', icon: 'chat' },
   team: { page: team, label: '战队', kicker: 'TEAM', icon: 'shield' },
   maker: { page: maker, label: '谱师中心', kicker: 'CREATOR', icon: 'wand' },
+  toolkit: { page: toolkit, label: '谱师工具', kicker: 'MAKER TOOLKIT', icon: 'layers' },
   login: { page: login, label: '登录', kicker: 'ACCOUNT', icon: 'key' },
   about: { page: about, label: '关于', kicker: 'ABOUT', icon: 'info' },
   admin: { page: admin, label: '管理后台', kicker: 'ADMIN', icon: 'lock' },
@@ -31,7 +33,7 @@ const ROUTES = {
 const NAV_GROUPS = [
   { title: '主控台', links: ['home', 'player', 'charts', 'rankings'] },
   { title: '探索', links: ['shop', 'machines', 'community', 'team'] },
-  { title: '创作', links: ['maker'] },
+  { title: '创作', links: ['maker', 'toolkit'] },
   { title: '系统', links: ['login', 'about', 'admin'] },
 ];
 
@@ -608,9 +610,19 @@ async function checkAppUpdate() {
   }
 }
 
+function probeDeviceFps() {
+  if (!window.DCFps?.detect) return;
+  setTimeout(() => {
+    window.DCFps.detect({ duration: 700 })
+      .then((fps) => window.DCFps.store(fps))
+      .catch(() => {});
+  }, 500);
+}
+
 async function boot() {
   initTheme();
   bindGlobalEvents();
+  probeDeviceFps();
   try {
     await api.bootstrap();
   } catch (err) {

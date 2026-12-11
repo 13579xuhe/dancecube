@@ -40,31 +40,137 @@ function priceText(item) {
   return `${num(value)} ${item.AccountItemTypeText || '金币'}`;
 }
 
-export function chartCard(item, type) {
+const favoriteMusic = new Set();
+let favoriteOwner = '';
+let favoriteLoaded = false;
+
+function favoriteKey(value) {
+  return String(value ?? '');
+}
+
+async function loadFavoriteMusic(ctx, force = false) {
+  const session = ctx.session();
+  if (!session?.authenticated) {
+    favoriteMusic.clear();
+    favoriteOwner = '';
+    favoriteLoaded = true;
+    return favoriteMusic;
+  }
+  const uid = favoriteKey(session.user?.id);
+  if (!force && favoriteLoaded && favoriteOwner === uid) return favoriteMusic;
+  const res = await api.proxy('api-200782733').catch(() => null);
+  if (favoriteKey(ctx.session()?.user?.id) !== uid) return favoriteMusic;
+  if (res?.ok && Array.isArray(res.data)) {
+    favoriteMusic.clear();
+    res.data.forEach((item) => {
+      if (item?.MusicID != null) favoriteMusic.add(favoriteKey(item.MusicID));
+    });
+  }
+  favoriteOwner = uid;
+  favoriteLoaded = true;
+  return favoriteMusic;
+}
+
+function setFavoriteButton(button, favorited) {
+  if (!button) return;
+  button.dataset.favorited = favorited ? '1' : '0';
+  button.classList.toggle('btn--primary', favorited);
+  button.classList.toggle('btn--soft', !favorited);
+  button.innerHTML = `${icon(favorited ? 'check' : 'heart')}${favorited ? '已收藏' : '收藏'}`;
+  button.title = favorited ? '点击取消收藏' : '收藏谱面';
+}
+
+function updateFavoriteButtons(musicId, favorited) {
+  document.querySelectorAll('[data-fav-id]').forEach((button) => {
+    if (String(button.dataset.favId) === String(musicId)) setFavoriteButton(button, favorited);
+  });
+}
+
+async function toggleFavorite(musicId, button, ctx) {
+  if (!ctx.requireLogin('收藏谱面需要先登录')) return;
+  const key = favoriteKey(musicId);
+  const favorited = favoriteMusic.has(key) || button?.dataset.favorited === '1';
+  setButtonLoading(button, true, favorited ? '取消中' : '收藏中');
+  try {
+    await api.call(favorited ? 'api-200782788' : 'api-200782772', { musicId });
+    if (favorited) favoriteMusic.delete(key);
+    else favoriteMusic.add(key);
+    favoriteOwner = favoriteKey(ctx.session()?.user?.id);
+    setButtonLoading(button, false);
+    updateFavoriteButtons(key, !favorited);
+    toast(favorited ? '已取消收藏' : '已加入收藏', 'success');
+  } catch (err) {
+    setButtonLoading(button, false);
+    toast(err.message, 'error');
+  }
+}
+
+/** 与「自制谱商店」一致的单行谱面卡片。自制谱不提供收藏入口。 */
+export function chartSongRow(item, type = 'custom', { favorited = false } = {}) {
   const id = item.MusicID || item.musicId || item.GoodsID;
   const name = item.GoodsName || item.Name || item.MusicName || `谱面 ${id}`;
   const artist = item.OwnerName || item.ArtistName || item.Artist || '未知作者';
   const cover = item.PicPath || item.Cover || item.MusicPic || '';
-  const tags = Array.isArray(item.TagList) ? item.TagList.slice(0, 3) : [];
   const price = type === 'custom' ? priceText(item) : '';
-  const like = item.LikeCount ?? item.ClicksRatio;
-  return `<button class="music-card" data-chart-id="${esc(id)}" data-chart-type="${type}" data-chart-name="${esc(name)}">
-    <div class="music-card__cover">
-      ${cover ? `<img src="${esc(cover)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer">` : `<div style="height:100%;display:grid;place-items:center;color:var(--faint)">${icon('disc')}</div>`}
-      <span class="music-card__tag">${badge(type === 'official' ? '官谱' : (item.IsGood ? '精选' : '自制谱'), type === 'official' ? 'lime' : 'cyan', type === 'official' ? 'check' : 'wand')}</span>
-      ${type === 'custom' && like != null ? `<span class="music-card__likes">${icon('heart', '', 10)} ${num(like)}</span>` : ''}
-      <span class="music-card__play">${icon('play')}</span>
-    </div>
-    <div class="music-card__body">
-      <div class="music-card__name">${esc(name)}</div>
-      <div class="music-card__artist">${esc(artist)}</div>
-      <div class="music-card__levels">${levelPillsHtml(item)}</div>
-      <div class="row row--between" style="margin-top:9px;gap:6px">
-        <span class="fs-11 faint">${like != null ? `${icon('heart', '', 11)} ${num(like)}` : ''}${tags.length ? ` · ${esc(tags.join(' / '))}` : ''}</span>
-        <span class="mono" style="font-size:11px;color:var(--amber);font-weight:700">${type === 'custom' ? esc(price) : item.BPM ? `BPM ${esc(item.BPM)}` : ''}</span>
+  const like = type === 'custom' ? Number(item.LikeCount ?? item.ClicksRatio) : NaN;
+  const bpm = item.BPM ? `BPM ${item.BPM}` : '';
+  const rightText = type === 'custom' ? price : bpm;
+  return `<div class="shop-song-row chart-song-row" data-chart-id="${esc(id)}" data-chart-type="${esc(type)}" data-chart-name="${esc(name)}" role="button" tabindex="0">
+    <div class="shop-song-cover">${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : icon('disc')}</div>
+    <div class="shop-song-main">
+      <div class="shop-song-top"><div class="shop-song-name">${esc(name)}</div></div>
+      <div class="shop-song-meta">
+        <span>${esc(artist)}</span>
+        ${type === 'custom' && bpm ? `<span>${esc(bpm)}</span>` : ''}
+        ${Number.isFinite(like) && like > 0 ? `<span class="shop-song-like">${icon('heart', '', 9)}${num(like)}</span>` : ''}
+      </div>
+      <div class="shop-song-bottom">
+        <div class="shop-song-levels">${levelPillsHtml(item)}</div>
+        ${rightText ? `<span class="shop-song-price ${type === 'official' ? 'shop-song-price--muted' : ''}">${esc(rightText)}</span>` : ''}
+      </div>
+      <div class="shop-song-actions">
+        ${type === 'custom' ? `<button class="btn btn--soft btn--xs" data-song-preview>${icon('play')}预览</button>` : ''}
+        ${type === 'official' ? `<button class="btn ${favorited ? 'btn--primary' : 'btn--soft'} btn--xs" data-song-fav data-fav-id="${esc(id)}" data-favorited="${favorited ? '1' : '0'}" title="${favorited ? '点击取消收藏' : '收藏谱面'}">${icon(favorited ? 'check' : 'heart')}${favorited ? '已收藏' : '收藏'}</button>` : ''}
+        ${type === 'custom' ? `<button class="btn btn--primary btn--xs shop-song-buy" data-song-buy>${icon('bag')}购买</button>` : ''}
+        <button class="btn btn--soft btn--xs" data-song-rank>${icon('trophy')}排行</button>
       </div>
     </div>
-  </button>`;
+  </div>`;
+}
+
+export function bindChartSongRows(container, items, ctx, type) {
+  container.querySelectorAll('.shop-song-row[data-chart-id]').forEach((row) => {
+    const id = row.dataset.chartId;
+    const name = row.dataset.chartName || '';
+    const item = (items || []).find((entry) => String(entry.MusicID || entry.musicId || entry.GoodsID) === String(id))
+      || { MusicID: id, GoodsName: name };
+    const open = () => openChartDetail(id, { name, type }, ctx);
+    row.addEventListener('click', (event) => {
+      if (event.target.closest('.shop-song-actions')) return;
+      open();
+    });
+    row.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      open();
+    });
+    row.querySelector('[data-song-preview]')?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      openChartPreview(item, { name, ctx });
+    });
+    row.querySelector('[data-song-fav]')?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      toggleFavorite(id, event.currentTarget, ctx);
+    });
+    row.querySelector('[data-song-buy]')?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      open();
+    });
+    row.querySelector('[data-song-rank]')?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      openRankModal(id, item, { name });
+    });
+  });
 }
 
 function officialToolbar() {
@@ -98,7 +204,7 @@ function enrichShowLevels(items, container) {
       if (!id) continue;
       const res = await api.proxy('api-200762373', { musicId: id }).catch(() => null);
       if (!res?.ok || !res.data || !container.isConnected) continue;
-      const card = container.querySelector(`[data-chart-id="${id}"] .music-card__levels`);
+      const card = container.querySelector(`[data-chart-id="${id}"] .shop-song-levels, [data-chart-id="${id}"] .music-card__levels`);
       if (card) card.innerHTML = levelPillsHtml({ ...item, LevelList: res.data.LevelList || item.LevelList });
     }
   };
@@ -145,15 +251,6 @@ export async function render(view, ctx) {
   const renderTab = () => {
     if (tab === 'official') renderOfficial();
     else renderCustom();
-  };
-
-  const bindChartCards = () => {
-    panel.querySelectorAll('[data-chart-id]').forEach((card) => {
-      card.addEventListener('click', () => openChartDetail(card.dataset.chartId, {
-        name: card.dataset.chartName,
-        type: card.dataset.chartType,
-      }, ctx));
-    });
   };
 
   const resetCustom = () => {
@@ -207,9 +304,9 @@ export async function render(view, ctx) {
       if (sentinel) sentinel.innerHTML = '';
       return;
     }
-    grid.innerHTML = `<div class="music-grid">${customItems.map((item) => chartCard(item, 'custom')).join('')}</div>
+    grid.innerHTML = `<div class="shop-song-list">${customItems.map((item) => chartSongRow(item, 'custom')).join('')}</div>
       <div class="fs-11 faint" style="margin-top:12px">已加载 ${num(customItems.length)} / ${num(total)} 个自制谱</div>`;
-    bindChartCards();
+    bindChartSongRows(grid, customItems, ctx, 'custom');
     enrichShowLevels(list, grid);
     if (sentinel) {
       sentinel.innerHTML = customHasMore
@@ -294,6 +391,8 @@ export async function render(view, ctx) {
     });
     if (covers.size) api.saveCovers(Object.fromEntries(covers)).catch(() => {});
     officialAll = officialAll.map((song) => ({ ...song, Cover: song.Cover || song.PicPath || covers.get(String(song.MusicID)) || '' }));
+    await loadFavoriteMusic(ctx, true);
+    if (!view.isConnected) return;
     applyOfficialFilters();
   };
 
@@ -301,7 +400,7 @@ export async function render(view, ctx) {
   const officialCoverCache = new Map();
   const observeOfficialCovers = (grid) => {
     officialCoverObserver?.disconnect();
-    const cards = [...grid.querySelectorAll('[data-chart-type="official"]')].filter((card) => !card.querySelector('.music-card__cover img'));
+    const cards = [...grid.querySelectorAll('[data-chart-type="official"]')].filter((card) => !card.querySelector('.shop-song-cover img, .music-card__cover img'));
     if (!cards.length) return;
     const load = async (card) => {
       if (card.dataset.coverTried) return;
@@ -317,7 +416,7 @@ export async function render(view, ctx) {
         }
       }
       if (!cover || !card.isConnected) return;
-      const wrap = card.querySelector('.music-card__cover');
+      const wrap = card.querySelector('.shop-song-cover, .music-card__cover');
       if (!wrap || wrap.querySelector('img')) return;
       wrap.querySelector(':scope > div')?.remove();
       wrap.insertAdjacentHTML('afterbegin', `<img src="${esc(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`);
@@ -352,9 +451,9 @@ export async function render(view, ctx) {
       grid.innerHTML = emptyState('没有匹配的官方谱面', '换一个关键词、难度或分类。', '', 'disc');
       return;
     }
-    grid.innerHTML = `<div class="music-grid">${list.slice(0, 120).map((item) => chartCard(item, 'official')).join('')}</div>
+    grid.innerHTML = `<div class="shop-song-list">${list.slice(0, 120).map((item) => chartSongRow(item, 'official', { favorited: favoriteMusic.has(String(item.MusicID)) })).join('')}</div>
       <div class="fs-11 faint" style="margin-top:12px">共 ${list.length} 首${list.length > 120 ? '（仅显示前 120 首，请用搜索缩小范围）' : ''} · 官方曲库</div>`;
-    bindChartCards();
+    bindChartSongRows(grid, list, ctx, 'official');
     observeOfficialCovers(grid);
     enrichShowLevels(list, grid);
   };
@@ -487,6 +586,12 @@ export async function openChartDetail(musicId, fallback, ctx) {
   const audio = files.find((f) => Number(f.FileType) === 2)?.Url || '';
   const cover = detail.PicPath || '';
   const isCustom = Boolean(detail.GoodsID);
+  let favorited = false;
+  if (!isCustom) {
+    const favorites = await loadFavoriteMusic(ctx);
+    if (!body.isConnected) return;
+    favorited = favorites.has(String(musicId));
+  }
   const avg = Number(score?.Score);
   let comments = replies;
   let commentPage = 1;
@@ -549,8 +654,8 @@ export async function openChartDetail(musicId, fallback, ctx) {
         </div>
         </div>
         <div class="chart-head-actions" style="display:flex;gap:5px;flex-wrap:wrap">
-          <button class="btn btn--soft btn--sm" data-action="detail-preview">${icon('play')}预览</button>
-          <button class="btn btn--primary btn--sm" data-action="detail-fav">${icon('heart')}收藏</button>
+          ${isCustom ? `<button class="btn btn--soft btn--sm" data-action="detail-preview">${icon('play')}预览</button>` : ''}
+          ${isCustom ? '' : `<button class="btn ${favorited ? 'btn--primary' : 'btn--soft'} btn--sm" data-action="detail-fav" data-fav-id="${esc(musicId)}" data-favorited="${favorited ? '1' : '0'}" title="${favorited ? '点击取消收藏' : '收藏谱面'}">${icon(favorited ? 'check' : 'heart')}${favorited ? '已收藏' : '收藏'}</button>`}
           ${isCustom ? `<button class="btn btn--soft btn--sm" data-action="detail-buy">${icon('bag')}购买</button>` : ''}
           <button class="btn btn--soft btn--sm" data-action="detail-rank">${icon('trophy')}排行</button>
         </div>
@@ -608,15 +713,7 @@ export async function openChartDetail(musicId, fallback, ctx) {
   });
   body.querySelector('[data-action="detail-rank"]')?.addEventListener('click', () => openRankModal(musicId, detail, fallback));
   body.querySelector('[data-action="detail-preview"]')?.addEventListener('click', () => openChartPreview(detail, { name, ctx }));
-  body.querySelector('[data-action="detail-fav"]')?.addEventListener('click', async (event) => {
-    if (!ctx.requireLogin('收藏谱面需要先登录')) return;
-    setButtonLoading(event.currentTarget, true, '收藏中');
-    try {
-      await api.call('api-200782772', { musicId });
-      toast('已加入收藏', 'success');
-    } catch (err) { toast(err.message, 'error'); }
-    finally { setButtonLoading(event.currentTarget, false); }
-  });
+  body.querySelector('[data-action="detail-fav"]')?.addEventListener('click', (event) => toggleFavorite(musicId, event.currentTarget, ctx));
   body.querySelector('[data-action="detail-buy"]')?.addEventListener('click', () => openBuyModal(detail, ctx, refresh));
   body.querySelectorAll('[data-comment-reply]').forEach((btn) => {
     btn.addEventListener('click', () => openCommentReply(btn.dataset.commentReply, btn.dataset.name, musicId, ctx, refresh));

@@ -21,7 +21,7 @@ const STATUS = {
 
 function chartLevels(item) {
   const list = Array.isArray(item?.MusicDataItemList) ? item.MusicDataItemList : Array.isArray(item?.LevelList) ? item.LevelList : [];
-  return [...new Set(list.map((i) => Number(i.MusicLevNew ?? i.MusicLevel ?? i.MusicLev)).filter((n) => n > 0))].sort((a, b) => a - b);
+  return [...new Set(list.map((i) => Number(i.MusicLevNew ?? i.MusicLevel ?? i.MusicLev)).filter((n) => Number.isFinite(n) && n >= 0))].sort((a, b) => a - b);
 }
 
 function makerChartCard(item, ctx, onCode) {

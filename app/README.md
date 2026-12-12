@@ -10,15 +10,15 @@ https://dancecube.mczdly.cn/download/lingyuntools.apk
 
 - 应用名：灵韵
 - 包名：`cn.mczdly.lingyun`
-- versionName：`1.10.18`
-- versionCode：`20`
+- versionName：`1.10.19`
+- versionCode：`21`
 - 最低 Android：7.0（API 24）
 - 目标 Android：15（API 35）
 
 App 本质是加载线上站点的 Android WebView 容器：
 
 ```text
-https://dancecube.mczdly.cn/?app=1&v=1.10.18
+https://dancecube.mczdly.cn/?app=1&v=1.10.19
 ```
 
 因此修改网页后不需要重新发 APK，只有修改壳层、权限或强制更新逻辑时才需要重新打包。
@@ -42,10 +42,10 @@ Android 首次启动会弹出摄像头和定位授权。
 
 ```json
 {
-  "version": "1.10.18",
-  "minVersion": "1.10.18",
+  "version": "1.10.19",
+  "minVersion": "1.10.19",
   "downloadUrl": "/download/lingyuntools.apk",
-  "notes": "1.10.18：谱师工具新增图片剪裁、MC/MCZ 转 TXT、音频格式转换、ZIP 合并、NCM 转换；全部由服务端处理；新增上传大小、数量、频率、并发、超时、图片像素、音频时长与 ZIP 解压限制；处理完成或失败后自动删除临时文件。"
+  "notes": "1.10.19：修复谱师回复评论接口；修正自制谱排序（热度=点赞、价格=价格）；预览按实际输出延迟对齐音画并支持耳机切换重排；同一轨道同时刻重复音符去重。"
 }
 ```
 
@@ -59,7 +59,7 @@ App 启动 URL 带 `app=1&v=当前版本`，如果 `v` 小于 `minVersion`，网
    - `android:versionCode` 加 1
    - `android:versionName` 改成新版本号
 2. 修改 `app/android/src/cn/mczdly/lingyun/MainActivity.java`：
-   - `APP_URL` 中的 `v=1.10.18` 改成新版本号
+   - `APP_URL` 中的 `v=1.10.19` 改成新版本号
 3. 重新编译、签名，输出到：
    ```text
    public/download/lingyuntools.apk

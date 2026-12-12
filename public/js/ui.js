@@ -286,6 +286,221 @@ export function openModal({ title, subtitle = '', content = '', footer = '', siz
   };
 }
 
+/* ---------------- 自定义下拉（自包含样式，不依赖 main.css） ----------------
+ * 菜单挂在下拉组件内部（绝对定位），跟随页面滚动、不会被 body 层级影响；
+ * 样式由 JS 注入，避免样式表缺失/缓存导致「只有文字没有样式」。
+ * 返回 { el, value, setValue, setOptions, open, close, destroy }
+ */
+const DROPDOWN_STYLE_ID = 'ly-dropdown-style';
+const DROPDOWN_CSS = `
+.ly-select { position: relative; display: inline-flex; min-width: 0; vertical-align: middle; }
+.ly-select__btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 9px 0 12px;
+  border: 1px solid var(--line, rgba(255,255,255,0.12));
+  border-radius: 10px;
+  background: var(--surface-2, rgba(255,255,255,0.05));
+  color: var(--text-soft, #c7d2de);
+  font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: .01em;
+  line-height: 1.2; cursor: pointer; white-space: nowrap;
+  transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.ly-select__btn:hover { border-color: var(--line-strong, rgba(255,255,255,0.16)); background: var(--surface-3, rgba(255,255,255,0.09)); color: var(--text, #edf3f8); }
+.ly-select__btn:focus-visible { outline: 2px solid rgba(182,255,59,0.45); outline-offset: 2px; }
+.ly-select.is-open > .ly-select__btn {
+  border-color: rgba(182,255,59,0.5);
+  background: var(--surface-3, rgba(255,255,255,0.09));
+  color: var(--text, #edf3f8);
+  box-shadow: 0 0 0 3px rgba(182,255,59,0.08);
+}
+.ly-select__text { overflow: hidden; text-overflow: ellipsis; }
+.ly-select__chevron { width: 13px; height: 13px; flex: none; color: var(--muted, #8492a6); transition: transform .2s ease, color .2s ease; }
+.ly-select.is-open .ly-select__chevron { transform: rotate(180deg); color: var(--lime, #b6ff3b); }
+.ly-select__menu {
+  position: absolute; left: 0; top: calc(100% + 6px);
+  z-index: 90; overflow-x: hidden;
+  min-width: 100%; width: max-content; max-width: min(320px, 76vw);
+  max-height: min(320px, 62vh); overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px; border-radius: 12px;
+  background: var(--surface-solid, #111927);
+  border: 1px solid var(--line-strong, rgba(255,255,255,0.16));
+  box-shadow: 0 24px 54px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.25);
+  animation: lyDropdownIn .15s ease-out;
+}
+.ly-select__menu::-webkit-scrollbar { width: 6px; }
+.ly-select__menu::-webkit-scrollbar-thumb { background: var(--surface-3, rgba(255,255,255,0.09)); border-radius: 3px; }
+.ly-select__menu[hidden] { display: none !important; }
+.ly-select__menu.is-up { top: auto; bottom: calc(100% + 6px); }
+.ly-select__menu.is-left { left: auto; right: 0; }
+.ly-select__opt {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 8px 10px; margin: 1px 0;
+  border: 0; border-radius: 8px; background: transparent;
+  color: var(--text-soft, #c7d2de);
+  font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.35;
+  text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+  transition: background .14s ease, color .14s ease;
+}
+.ly-select__opt:hover { background: var(--surface-3, rgba(255,255,255,0.09)); color: var(--text, #edf3f8); }
+.ly-select__opt.is-active { color: var(--lime, #b6ff3b); background: var(--lime-soft, rgba(182,255,59,0.14)); font-weight: 800; }
+.ly-select__opt.is-active::after {
+  content: ''; margin-left: auto; width: 6px; height: 6px; flex: none;
+  border-radius: 50%; background: var(--lime, #b6ff3b); box-shadow: 0 0 8px var(--lime, #b6ff3b);
+}
+.rank-search-row .ly-select { flex: 0 0 auto; }
+.rank-search-row .ly-select__btn { height: 34px; font-size: 10.5px; padding: 0 8px 0 10px; gap: 6px; }
+.rank-search-row .ly-select__chevron { width: 12px; height: 12px; }
+.song-search-row .ly-select { flex: 0 0 auto; }
+.song-search-row .ly-select__btn { height: 34px; font-size: 11px; }
+.rank-modal-tools .ly-select { flex: 0 0 auto; }
+.rank-modal-tools .ly-select__btn { height: 32px; font-size: 11px; }
+@keyframes lyDropdownIn { from { opacity: 0; transform: translateY(-5px) scale(0.98); } to { opacity: 1; transform: none; } }
+`;
+function ensureDropdownStyle() {
+  if (document.getElementById(DROPDOWN_STYLE_ID)) return;
+  const style = document.createElement('style');
+  style.id = DROPDOWN_STYLE_ID;
+  style.textContent = DROPDOWN_CSS;
+  document.head.appendChild(style);
+}
+
+let openDropdown = null;
+let dropdownGlobalsBound = false;
+
+function bindDropdownGlobals() {
+  if (dropdownGlobalsBound) return;
+  dropdownGlobalsBound = true;
+  document.addEventListener('click', (event) => {
+    if (!openDropdown) return;
+    const root = openDropdown.el;
+    if (root && root.contains(event.target)) return;
+    openDropdown.close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && openDropdown) openDropdown.close();
+  });
+  window.addEventListener('resize', () => { if (openDropdown) openDropdown.close(); });
+}
+
+export function createDropdown({
+  options = [],
+  value = null,
+  onChange = null,
+  className = '',
+  placeholder = '请选择',
+  ariaLabel = '',
+} = {}) {
+  ensureDropdownStyle();
+  bindDropdownGlobals();
+
+  let list = Array.isArray(options) ? [...options] : [];
+  let current = value ?? list[0]?.value ?? null;
+
+  const wrap = document.createElement('div');
+  wrap.className = `ly-select ${className}`.trim();
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'ly-select__btn';
+  btn.setAttribute('aria-haspopup', 'listbox');
+  btn.setAttribute('aria-expanded', 'false');
+  if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
+
+  const textEl = document.createElement('span');
+  textEl.className = 'ly-select__text';
+  btn.appendChild(textEl);
+  btn.insertAdjacentHTML('beforeend', '<svg class="ico ly-select__chevron" aria-hidden="true"><use href="/img/icons.svg#chevron-down"></use></svg>');
+
+  const menu = document.createElement('div');
+  menu.className = 'ly-select__menu';
+  menu.hidden = true;
+  menu.setAttribute('role', 'listbox');
+
+  wrap.appendChild(btn);
+  wrap.appendChild(menu);
+
+  const labelOf = (v) => list.find((opt) => String(opt.value) === String(v))?.label ?? placeholder;
+  const paint = () => { textEl.textContent = labelOf(current); };
+
+  const render = () => {
+    menu.textContent = '';
+    list.forEach((opt, index) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = `ly-select__opt${String(opt.value) === String(current) ? ' is-active' : ''}`;
+      item.setAttribute('role', 'option');
+      item.textContent = String(opt.label ?? opt.value ?? '');
+      item.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        pick(index);
+      });
+      menu.appendChild(item);
+    });
+  };
+
+  function close() {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    wrap.classList.remove('is-open');
+    menu.classList.remove('is-up', 'is-left');
+    btn.setAttribute('aria-expanded', 'false');
+    if (openDropdown === api) openDropdown = null;
+  }
+
+  function place() {
+    menu.classList.remove('is-up', 'is-left');
+    const rect = btn.getBoundingClientRect();
+    const menuRect = menu.getBoundingClientRect();
+    if (rect.bottom + menuRect.height + 10 > window.innerHeight) menu.classList.add('is-up');
+    if (rect.left + menuRect.width + 10 > window.innerWidth) menu.classList.add('is-left');
+  }
+
+  const api = {
+    el: wrap,
+    get value() { return current; },
+    setValue(next) { current = next; paint(); },
+    setOptions(next) {
+      list = Array.isArray(next) ? [...next] : [];
+      if (!list.some((opt) => String(opt.value) === String(current))) current = list[0]?.value ?? null;
+      paint();
+      if (!menu.hidden) render();
+    },
+    open() {
+      if (openDropdown && openDropdown !== api) openDropdown.close();
+      render();
+      menu.hidden = false;
+      wrap.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      place();
+      openDropdown = api;
+    },
+    close,
+    destroy() { close(); wrap.remove(); },
+  };
+
+  function pick(index) {
+    const opt = list[index];
+    close();
+    if (!opt) return;
+    if (String(opt.value) === String(current)) return;
+    current = opt.value;
+    paint();
+    if (typeof onChange === 'function') onChange(current, opt);
+  }
+
+  btn.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (menu.hidden) api.open();
+    else close();
+  });
+
+  paint();
+  return api;
+}
+
 export function confirmDialog({ title = '确认操作', message = '', confirmText = '确认', cancelText = '取消', danger = false }) {
   return new Promise((resolve) => {
     let settled = false;

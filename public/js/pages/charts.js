@@ -2,7 +2,7 @@ import { api } from '../api.js';
 import {
   esc, icon, badge, num, toast, emptyState, errorState, loadingBlock,
   openModal, confirmDialog, pagination, setButtonLoading, avatar, dateText, notice,
-  jsonView, copyText, img,
+  jsonView, copyText, img, createDropdown,
 } from '../ui.js';
 
 import {
@@ -23,8 +23,8 @@ const LANGUAGES = [
 ];
 
 const ORDERS = [
-  { value: '1-2', label: '最新发布' }, { value: '2-2', label: '价格从高到低' },
-  { value: '2-1', label: '价格从低到高' }, { value: '3-2', label: '热度最高' },
+  { value: '1-2', label: '最新发布' }, { value: '2-2', label: '热度最高' },
+  { value: '3-2', label: '价格从高到低' }, { value: '3-1', label: '价格从低到高' },
 ];
 
 function stripHtml(html) {  try {
@@ -110,6 +110,10 @@ export function chartSongRow(item, type = 'custom', { favorited = false } = {}) 
   const id = item.MusicID || item.musicId || item.GoodsID;
   const name = item.GoodsName || item.Name || item.MusicName || `谱面 ${id}`;
   const artist = item.OwnerName || item.ArtistName || item.Artist || '未知作者';
+  const ownerId = item.OwnerID || item.UserID || item.MakerID;
+  const owner = type === 'custom' && ownerId
+    ? `<button type="button" class="shop-song-owner" data-song-owner data-owner-id="${esc(ownerId)}" data-owner-name="${esc(artist)}" title="查看谱师 UID ${esc(ownerId)} 的全部作品">${esc(artist)}</button>`
+    : `<span>${esc(artist)}</span>`;
   const cover = item.PicPath || item.Cover || item.MusicPic || '';
   const price = type === 'custom' ? priceText(item) : '';
   const like = type === 'custom' ? Number(item.LikeCount ?? item.ClicksRatio) : NaN;
@@ -120,7 +124,7 @@ export function chartSongRow(item, type = 'custom', { favorited = false } = {}) 
     <div class="shop-song-main">
       <div class="shop-song-top"><div class="shop-song-name">${esc(name)}</div></div>
       <div class="shop-song-meta">
-        <span>${esc(artist)}</span>
+        ${owner}
         ${type === 'custom' && bpm ? `<span>${esc(bpm)}</span>` : ''}
         ${Number.isFinite(like) && like > 0 ? `<span class="shop-song-like">${icon('heart', '', 9)}${num(like)}</span>` : ''}
       </div>
@@ -158,6 +162,11 @@ export function bindChartSongRows(container, items, ctx, type) {
       event.stopPropagation();
       openChartPreview(item, { name, ctx });
     });
+    row.querySelector('[data-song-owner]')?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const target = event.currentTarget;
+      openMakerCharts(target.dataset.ownerId, target.dataset.ownerName, ctx);
+    });
     row.querySelector('[data-song-fav]')?.addEventListener('click', (event) => {
       event.stopPropagation();
       toggleFavorite(id, event.currentTarget, ctx);
@@ -170,6 +179,98 @@ export function bindChartSongRows(container, items, ctx, type) {
       event.stopPropagation();
       openRankModal(id, item, { name });
     });
+  });
+}
+
+async function fetchMakerCharts(ownerId) {
+  const all = [];
+  const seen = new Set();
+  let rawCount = 0;
+  for (let page = 1; page <= 30; page += 1) {
+    const res = await api.proxy('api-200762619', { page, pagesize: 100, keyword: String(ownerId) });
+    if (!res?.ok) throw new Error(res?.error || '谱师作品查询失败');
+    const data = res.data;
+    const list = Array.isArray(data?.List) ? data.List : Array.isArray(data) ? data : [];
+    let added = 0;
+    for (const item of list) {
+      if (String(item.OwnerID ?? item.UserID) !== String(ownerId)) continue;
+      const key = String(item.MusicID || item.GoodsID || item.Name || '');
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      all.push(item);
+      added += 1;
+    }
+    rawCount += list.length;
+    const total = Number(data?.RecordCount);
+    if (!list.length || !added) break;
+    if (Number.isFinite(total) && total > 0 && rawCount >= total) break;
+    if (list.length < 100 && !(Number.isFinite(total) && total > rawCount)) break;
+  }
+  return all;
+}
+
+export function openMakerCharts(ownerId, ownerName, ctx) {
+  const uid = String(ownerId || '').trim();
+  if (!/^\d+$/.test(uid)) {
+    toast('谱师 ID 格式不正确', 'warn');
+    return;
+  }
+  const modal = openModal({
+    title: '谱师作品',
+    subtitle: `${ownerName || '谱师'} · UID ${uid}`,
+    content: `<div id="makerChartsWrap">${loadingBlock('正在查询该谱师的全部作品')}</div>`,
+    footer: `<button class="btn btn--soft" data-modal-close>关闭</button><button class="btn btn--primary" data-action="maker-profile">${icon('user')}玩家档案</button>`,
+  });
+  modal.footer.querySelector('[data-action="maker-profile"]')?.addEventListener('click', () => {
+    modal.close();
+    location.hash = `#/player?userId=${encodeURIComponent(uid)}`;
+  });
+  const wrap = () => modal.body.querySelector('#makerChartsWrap');
+  const load = async () => {
+    const box = wrap();
+    if (!box) return;
+    box.innerHTML = loadingBlock('正在查询该谱师的全部作品');
+    try {
+      const charts = await fetchMakerCharts(uid);
+      if (!box.isConnected) return;
+      if (!charts.length) {
+        box.innerHTML = emptyState('没有找到谱师作品', '该 UID 当前没有在售的自制谱，或作品已下架。', '', 'wand');
+        return;
+      }
+      box.innerHTML = `<div class="stack" style="gap:8px">
+        <div class="row row--between"><span class="fs-11 muted">共 ${num(charts.length)} 张在售自制谱</span><button class="btn btn--soft btn--xs" data-action="maker-refresh">${icon('refresh')}刷新</button></div>
+        <div class="stack" id="makerChartRows" style="gap:7px">${charts.map((item) => chartSongRow(item, 'custom')).join('')}</div>
+      </div>`;
+      bindChartSongRows(box.querySelector('#makerChartRows'), charts, ctx, 'custom');
+      box.querySelector('[data-action="maker-refresh"]')?.addEventListener('click', load);
+    } catch (err) {
+      if (!box.isConnected) return;
+      box.innerHTML = errorState(err.message || '谱师作品查询失败', '重新查询', 'maker-retry');
+      box.querySelector('[data-action="maker-retry"]')?.addEventListener('click', load);
+    }
+  };
+  load();
+}
+
+export function openMakerSearch(ctx) {
+  const modal = openModal({
+    title: '按谱师 ID 查作品',
+    subtitle: '输入谱师 UID，查询其当前全部在售自制谱',
+    content: `<div class="stack">
+      <div class="field"><label class="field__label">谱师 UID</label><input class="input" id="makerSearchInput" inputmode="numeric" placeholder="例如 6348587" autofocus></div>
+      ${notice('只查询当前在售的自制谱；已下架作品不会显示。', '', 'info')}
+    </div>`,
+    footer: `<button class="btn btn--soft" data-modal-close>取消</button><button class="btn btn--primary" data-action="maker-search-go">${icon('search')}查询作品</button>`,
+  });
+  const go = () => {
+    const uid = modal.body.querySelector('#makerSearchInput').value.trim();
+    if (!/^\d+$/.test(uid)) { toast('请输入数字谱师 ID', 'warn'); return; }
+    modal.close();
+    openMakerCharts(uid, '', ctx);
+  };
+  modal.footer.querySelector('[data-action="maker-search-go"]')?.addEventListener('click', go);
+  modal.body.querySelector('#makerSearchInput')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') go();
   });
 }
 
@@ -189,6 +290,7 @@ function customToolbar() {
     <div class="chart-filters">
       <select class="select" id="customLanguage" style="width:88px">${LANGUAGES.map((l) => `<option value="${l.value}">${l.label}</option>`).join('')}</select>
       <select class="select" id="customOrder" style="width:104px">${ORDERS.map((o) => `<option value="${o.value}" ${o.value === '1-2' ? 'selected' : ''}>${o.label}</option>`).join('')}</select>
+      <button class="btn btn--soft btn--sm" data-action="maker-search">${icon('user')}谱师ID</button>
     </div>
   </div>`;
 }
@@ -336,6 +438,7 @@ export async function render(view, ctx) {
     const search = panel.querySelector('#customSearch');
     const language = panel.querySelector('#customLanguage');
     const order = panel.querySelector('#customOrder');
+    panel.querySelector('[data-action="maker-search"]')?.addEventListener('click', () => openMakerSearch(ctx));
     let timer;
     search?.addEventListener('input', () => {
       clearTimeout(timer);
@@ -361,6 +464,11 @@ export async function render(view, ctx) {
     officialLoading = true;
     panel.innerHTML = `${officialToolbar()}<div id="officialGrid">${loadingBlock('正在读取官方曲库')}</div>`;
     bindOfficialToolbar();
+    // 封面、分类榜、收藏与曲库互不依赖，先并行发起，减少串行等待
+    const coversPromise = api.covers().catch(() => null);
+    const rankCategories = [1, 2, 4, 5, 6, 101];
+    const ranksPromise = Promise.all(rankCategories.map((musicIndex) => api.proxy('api-200751003', { page: 1, pagesize: 20, musicIndex }).catch(() => null)));
+    const favoritePromise = loadFavoriteMusic(ctx, true).catch(() => null);
     const res = await api.proxy('api-200752873', { getAdvanced: true, getNotDisplay: true, getaudio: true, getitem: true }).catch((err) => ({ ok: false, error: err.message }));
     if (!view.isConnected) return;
     officialLoading = false;
@@ -380,10 +488,8 @@ export async function render(view, ctx) {
       return;
     }
     officialAll = Array.isArray(res.data) ? res.data : [];
-    const localCoverRes = await api.covers().catch(() => null);
+    const [localCoverRes, rankResults] = await Promise.all([coversPromise, ranksPromise]);
     const covers = new Map(Object.entries(localCoverRes?.covers || {}));
-    const rankCategories = [1, 2, 4, 5, 6, 101];
-    const rankResults = await Promise.all(rankCategories.map((musicIndex) => api.proxy('api-200751003', { page: 1, pagesize: 20, musicIndex }).catch(() => null)));
     rankResults.forEach((rankRes) => {
       if (rankRes?.ok && Array.isArray(rankRes.data?.List)) {
         rankRes.data.List.forEach((song) => { if (song.Cover) covers.set(String(song.MusicID), song.Cover); });
@@ -391,7 +497,7 @@ export async function render(view, ctx) {
     });
     if (covers.size) api.saveCovers(Object.fromEntries(covers)).catch(() => {});
     officialAll = officialAll.map((song) => ({ ...song, Cover: song.Cover || song.PicPath || covers.get(String(song.MusicID)) || '' }));
-    await loadFavoriteMusic(ctx, true);
+    await favoritePromise;
     if (!view.isConnected) return;
     applyOfficialFilters();
   };
@@ -586,6 +692,7 @@ export async function openChartDetail(musicId, fallback, ctx) {
   const audio = files.find((f) => Number(f.FileType) === 2)?.Url || '';
   const cover = detail.PicPath || '';
   const isCustom = Boolean(detail.GoodsID);
+  const ownerId = isCustom ? detail.OwnerID : null;
   let favorited = false;
   if (!isCustom) {
     const favorites = await loadFavoriteMusic(ctx);
@@ -629,7 +736,7 @@ export async function openChartDetail(musicId, fallback, ctx) {
     </div>
     <div class="post-card__content">${esc(stripHtml(c.Content))}</div>
     ${Array.isArray(c.ReplyList) && c.ReplyList.length ? `<div class="comment-replies">${c.ReplyList.map((reply) => `<div class="comment-reply"><span class="comment-reply__author">作者回复</span><span class="comment-reply__text">${esc(stripHtml(reply.Content))}</span><time>${esc(reply.AddTimeText || dateText(reply.AddTime, true))}</time></div>`).join('')}</div>` : ''}
-    <div class="post-card__foot"><button class="post-action ${c.IsLiked ? 'liked' : ''}" data-comment-like="${esc(c.TopicID)}" data-liked="${c.IsLiked ? '1' : '0'}">${icon('heart')}<span>${num(c.LikeCount)}</span></button><span class="post-action">${icon('play')}${num(c.PlayCount)}</span>${canReply ? `<button class="post-action" data-comment-reply="${esc(c.TopicID)}" data-name="${esc(c.UserName || '玩家')}">${icon('message')}回复</button>` : ''}</div>
+    <div class="post-card__foot"><button class="post-action ${c.IsLiked ? 'liked' : ''}" data-comment-like="${esc(c.TopicID)}" data-liked="${c.IsLiked ? '1' : '0'}">${icon('heart')}<span>${num(c.LikeCount)}</span></button><span class="post-action">${icon('play')}${num(c.PlayCount)}</span>${canReply ? `<button class="post-action" data-comment-reply="${esc(c.TopicID)}" data-name="${esc(c.UserName || '玩家')}" data-score="${c.Score ?? score?.MyScore ?? 0}">${icon('message')}回复</button>` : ''}</div>
   </div>`).join('') : emptyState('还没有评论', '成为第一个留下足迹的人。', '', 'chat');
   body.innerHTML = `<div class="stack" style="gap:12px">
     <div class="card chart-head-card" style="overflow:hidden">
@@ -645,7 +752,9 @@ export async function openChartDetail(musicId, fallback, ctx) {
           </div>
           <h2 style="font-size:21px;font-weight:900;letter-spacing:-.03em;line-height:1.2">${esc(name)}</h2>
           <div class="row" style="margin-top:4px;gap:8px;font-size:11px">
-            <span class="muted chart-owner">${icon('user', '', 12)}<span>${esc(detail.OwnerName || '官方')}</span></span>
+            ${ownerId
+              ? `<button type="button" class="chart-owner chart-owner--link" data-owner-charts data-owner-id="${esc(ownerId)}" data-owner-name="${esc(detail.OwnerName || '未知谱师')}" title="查看谱师 UID ${esc(ownerId)} 的全部作品">${icon('user', '', 12)}<span>${esc(detail.OwnerName || '未知谱师')}</span></button>`
+              : `<span class="muted chart-owner">${icon('user', '', 12)}<span>${esc(detail.OwnerName || '官方')}</span></span>`}
             ${detail.BPM ? `<span class="muted">BPM ${esc(detail.BPM)}</span>` : ''}
             ${detail.PriceSale != null ? `<span class="amber mono">${esc(priceText(detail))}</span>` : ''}
           </div>
@@ -692,6 +801,15 @@ export async function openChartDetail(musicId, fallback, ctx) {
   </div>`;
 
   const refresh = () => { modal.close(); openChartDetail(musicId, { name, type: isCustom ? 'custom' : 'official' }, ctx); };
+  body.querySelector('[data-owner-charts]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const target = event.currentTarget;
+    const uid = target.dataset.ownerId;
+    if (!uid) return;
+    modal.close();
+    openMakerCharts(uid, target.dataset.ownerName, ctx);
+  });
   body.querySelector('[data-action="detail-refresh"]')?.addEventListener('click', refresh);
   body.querySelectorAll('[data-comment-like]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -716,7 +834,14 @@ export async function openChartDetail(musicId, fallback, ctx) {
   body.querySelector('[data-action="detail-fav"]')?.addEventListener('click', (event) => toggleFavorite(musicId, event.currentTarget, ctx));
   body.querySelector('[data-action="detail-buy"]')?.addEventListener('click', () => openBuyModal(detail, ctx, refresh));
   body.querySelectorAll('[data-comment-reply]').forEach((btn) => {
-    btn.addEventListener('click', () => openCommentReply(btn.dataset.commentReply, btn.dataset.name, musicId, ctx, refresh));
+    btn.addEventListener('click', () => openCommentReply(
+      btn.dataset.commentReply,
+      btn.dataset.name,
+      musicId,
+      ctx,
+      refresh,
+      Number(btn.dataset.score) || 0,
+    ));
   });
   body.querySelector('[data-action="comments-expand"]')?.addEventListener('click', (event) => {
     const btn = event.currentTarget;
@@ -769,23 +894,39 @@ export function openRankModal(musicId, detail, fallback) {
     subtitle: `${detail?.GoodsName || fallback?.name || `谱面 ${musicId}`} · Music ID ${musicId}`,
     size: 'wide',
     className: 'rank-modal',
-    content: `<div class="row row--between mb-2 rank-modal-tools">
-      <select class="select" id="rankLevel" style="width:150px">${options.map((o) => `<option value="${o.value}">${esc(o.label)}</option>`).join('')}</select>
+    content: `<div class="rank-modal-tools mb-2">
+      <div class="row-slot" id="rankLevelSlot"></div>
+      <label class="check"><input type="checkbox" id="rankStrict"> 专业模式</label>
       <label class="check"><input type="checkbox" id="rankMachine"> 机台排行</label>
     </div>
     <div id="rankBody">${loadingBlock('正在加载排行榜')}</div>`,
     footer: `<button class="btn btn--soft" data-modal-close>关闭</button>`,
   });
+  const levelPicker = createDropdown({
+    options,
+    value: options[0]?.value ?? 15,
+    ariaLabel: '难度',
+    onChange: () => load(),
+  });
+  modal.body.querySelector('#rankLevelSlot')?.appendChild(levelPicker.el);
   const load = async () => {
     const box = modal.body.querySelector('#rankBody');
-    const lv = modal.body.querySelector('#rankLevel').value;
+    const lv = levelPicker.value;
     const machine = modal.body.querySelector('#rankMachine').checked;
-    box.innerHTML = loadingBlock('正在加载排行榜');
-    const res = await api.proxy('api-200751285', { musicId, lvNew: lv, machineRank: machine }).catch((err) => ({ ok: false, error: err.message }));
+    const strict = Boolean(modal.body.querySelector('#rankStrict')?.checked);
+    box.innerHTML = loadingBlock(strict ? '正在加载专业模式排行' : '正在加载排行榜');
+    // 专业模式走官方专用接口 GetStrictRankByMusicID（参数与普通排行一致）
+    const endpoint = strict ? 'api-strict-rank' : 'api-200751285';
+    const res = await api.proxy(endpoint, { musicId, lvNew: lv, machineRank: machine }).catch((err) => ({ ok: false, error: err.message }));
     if (!box.isConnected) return;
     if (!res.ok) { box.innerHTML = errorState(res.error); return; }
     const list = Array.isArray(res.data) ? res.data : [];
-    if (!list.length) { box.innerHTML = emptyState('这个难度还没有上榜成绩', '换一个难度试试。', '', 'trophy'); return; }
+    if (!list.length) {
+      box.innerHTML = strict
+        ? emptyState('这个难度还没有专业模式成绩', '该排行只统计开启专业模式后的成绩，换一个难度或取消专业模式试试。', '', 'trophy')
+        : emptyState('这个难度还没有上榜成绩', '换一个难度试试。', '', 'trophy');
+      return;
+    }
     box.innerHTML = `<div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>玩家</th><th>分数</th><th>准确率</th><th>Combo</th><th>Miss</th><th>时间</th></tr></thead><tbody>
       ${list.slice(0, 100).map((row) => `<tr>
         <td class="table__rank ${row.LvIndex === 1 ? 'top1' : row.LvIndex === 2 ? 'top2' : row.LvIndex === 3 ? 'top3' : ''}">${esc(row.LvIndex)}</td>
@@ -796,14 +937,14 @@ export function openRankModal(musicId, detail, fallback) {
         <td class="table__num">${num(row.MissCount)}</td>
         <td class="fs-11 faint">${esc(row.Time || '')}</td>
       </tr>`).join('')}
-    </tbody></table></div><div class="fs-11 faint" style="margin-top:8px">展示前 ${Math.min(list.length, 100)} 名 · 共 ${list.length} 条</div>`;
+    </tbody></table></div><div class="fs-11 faint" style="margin-top:8px">${strict ? '<b style="color:var(--lime)">专业模式</b> · ' : ''}展示前 ${Math.min(list.length, 100)} 名 · 共 ${list.length} 条</div>`;
   };
   load();
-  modal.body.querySelector('#rankLevel')?.addEventListener('change', load);
   modal.body.querySelector('#rankMachine')?.addEventListener('change', load);
+  modal.body.querySelector('#rankStrict')?.addEventListener('change', load);
 }
 
-function openCommentReply(topicId, userName, musicId, ctx, onDone) {
+function openCommentReply(topicId, userName, musicId, ctx, onDone, score = 0) {
   if (!ctx.requireLogin('回复评论需要先登录')) return;
   const modal = openModal({
     title: '回复玩家评论',
@@ -816,11 +957,9 @@ function openCommentReply(topicId, userName, musicId, ctx, onDone) {
     if (!text) { toast('请填写回复内容', 'warn'); return; }
     setButtonLoading(event.currentTarget, true, '发送中');
     try {
-      await api.call('api-200764051', {}, {
+      await api.call('api-comment-score', { musicId: Number(musicId), score: Number(score) || 0 }, {
         Content: `<p>${esc(text).replace(/\n/g, '<br>')}</p>`,
         ParentID: Number(topicId),
-        RefID: Number(musicId),
-        UserFileIDs: [],
       });
       toast('回复成功', 'success');
       modal.close();

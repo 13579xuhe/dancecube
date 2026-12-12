@@ -6,6 +6,45 @@ let configCache = null;
 let specCache = null;
 let sessionCache = null;
 
+/* ---------------- 读接口缓存 ----------------
+ * 同一接口在 TTL 内重复请求直接复用结果；并发相同请求会合并成一次。
+ * 登录态变化或写操作后自动失效，避免读到别人的 / 过期的数据。
+ */
+const PROXY_TTL = {
+  'api-200752873': 5 * 60_000, // 官方曲库
+  'api-200751464': 5 * 60_000, // 昵称头像
+  'api-200762373': 60_000,     // 谱面详情
+  'api-200762229': 60_000,     // 评分统计
+  'api-200762619': 30_000,     // 自制谱列表
+  'api-200751003': 30_000,     // 全国歌曲榜
+  'api-200751285': 30_000,     // 单曲排行
+  'api-200762265': 20_000,     // 评论
+};
+const PROXY_TTL_DEFAULT = 15_000;
+const PROXY_CACHE_MAX = 160;
+const proxyCache = new Map();
+let sessionEpoch = 0;
+
+function proxyTtl(id) {
+  return PROXY_TTL[id] || PROXY_TTL_DEFAULT;
+}
+
+function stableQuery(query) {
+  if (!query || typeof query !== 'object') return '';
+  return Object.keys(query).sort()
+    .map((key) => `${key}=${query[key] === null || query[key] === undefined ? '' : String(query[key])}`)
+    .join('&');
+}
+
+function dropProxyCache() {
+  proxyCache.clear();
+}
+
+function resetSessionEpoch() {
+  sessionEpoch += 1;
+  dropProxyCache();
+}
+
 class ApiError extends Error {
   constructor(message, status, payload) {
     super(message);
@@ -82,6 +121,7 @@ export const api = {
 
   setSession(session) {
     sessionCache = session;
+    resetSessionEpoch();
     return session;
   },
 
@@ -214,39 +254,85 @@ export const api = {
   async phoneLogin(phone, code) {
     const payload = await request('/api/auth/phone', { method: 'POST', body: { phone, code } });
     sessionCache = payload.session;
+    resetSessionEpoch();
     return payload;
   },
 
   async tokenLogin(token, userId) {
     const payload = await request('/api/auth/token', { method: 'POST', body: { token, userId } });
     sessionCache = payload.session;
+    resetSessionEpoch();
     return payload;
   },
 
   async logout() {
     await request('/api/auth/logout', { method: 'POST', body: {} });
     sessionCache = { authenticated: false };
+    resetSessionEpoch();
   },
 
   async refreshToken() {
     const payload = await request('/api/auth/refresh', { method: 'POST', body: {} });
     sessionCache = payload.session;
+    resetSessionEpoch();
     return payload;
   },
 
   async proxy(id, query = {}, body = null, signal) {
-    return request('/api/proxy', {
+    const isRead = body === null || body === undefined;
+    if (!isRead || signal) {
+      return request('/api/proxy', {
+        method: 'POST',
+        body: { id, query, body },
+        timeout: 45000,
+        signal,
+      });
+    }
+    const key = `${sessionEpoch}|${id}|${stableQuery(query)}`;
+    const now = Date.now();
+    const hit = proxyCache.get(key);
+    if (hit) {
+      if (hit.task) return hit.task;
+      if (hit.payload && now - hit.at < hit.ttl) return { ...hit.payload };
+      proxyCache.delete(key);
+    }
+    const task = request('/api/proxy', {
       method: 'POST',
-      body: { id, query, body },
+      body: { id, query, body: null },
       timeout: 45000,
-      signal,
+    }).then((payload) => {
+      const entry = proxyCache.get(key);
+      if (entry && entry.task === task) {
+        if (payload?.ok && !payload.needLogin) entry.payload = payload;
+        else proxyCache.delete(key);
+      }
+      return payload;
+    }, (err) => {
+      const entry = proxyCache.get(key);
+      if (entry && entry.task === task) proxyCache.delete(key);
+      throw err;
     });
+    proxyCache.set(key, { at: now, ttl: proxyTtl(id), task, payload: null });
+    if (proxyCache.size > PROXY_CACHE_MAX) {
+      const now2 = Date.now();
+      for (const [cacheKey, entry] of proxyCache) {
+        if (!entry.task && now2 - entry.at >= entry.ttl) proxyCache.delete(cacheKey);
+      }
+      while (proxyCache.size > PROXY_CACHE_MAX) {
+        const oldest = proxyCache.keys().next().value;
+        if (oldest === undefined) break;
+        proxyCache.delete(oldest);
+      }
+    }
+    return task;
   },
 
   async call(id, query = {}, body = null) {
     const payload = await api.proxy(id, query, body);
+    if (body !== null && body !== undefined) dropProxyCache();
     if (payload.needLogin) {
       sessionCache = { authenticated: false };
+      resetSessionEpoch();
       const err = new ApiError(payload.error || '请先登录', 401, payload);
       err.needLogin = true;
       throw err;

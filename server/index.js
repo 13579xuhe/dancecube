@@ -25,6 +25,8 @@ import { CoverLibrary } from './lib/cover-library.js';
 import { SocialStore } from './lib/social.js';
 import { DEFAULT_BANNED_WORDS, findViolation, normalizeBannedWords } from './lib/moderation.js';
 import { createToolbox } from './lib/toolbox.js';
+import { createApiCache } from './lib/api-cache.js';
+import { negotiateEncoding, compressBuffer } from './lib/http-compress.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -39,6 +41,7 @@ const sessions = new SessionStore(DATA);
 const coverLibrary = new CoverLibrary(path.join(DATA, 'official-covers.json'));
 const social = new SocialStore(DATA);
 const toolbox = createToolbox({ dataDir: DATA });
+const apiCache = createApiCache();
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -73,24 +76,41 @@ function securityHeaders(res) {
 }
 
 function sendJson(res, status, payload) {
-  const body = JSON.stringify(payload);
-  securityHeaders(res);
-  res.writeHead(status, {
+  let body = Buffer.from(JSON.stringify(payload), 'utf8');
+  const encoding = negotiateEncoding(res.req);
+  const compressed = compressBuffer(body, encoding);
+  const headers = {
     'Content-Type': 'application/json; charset=utf-8',
-    'Content-Length': Buffer.byteLength(body),
     'Cache-Control': 'no-store',
-  });
+  };
+  if (compressed) {
+    body = compressed;
+    headers['Content-Encoding'] = encoding;
+    headers.Vary = 'Accept-Encoding';
+  }
+  headers['Content-Length'] = body.length;
+  securityHeaders(res);
+  res.writeHead(status, headers);
   res.end(body);
 }
 
 function sendText(res, status, text, type = 'text/plain; charset=utf-8') {
-  securityHeaders(res);
-  res.writeHead(status, {
+  let body = Buffer.from(text, 'utf8');
+  const encoding = negotiateEncoding(res.req);
+  const compressed = compressBuffer(body, encoding);
+  const headers = {
     'Content-Type': type,
-    'Content-Length': Buffer.byteLength(text),
     'Cache-Control': 'no-store',
-  });
-  res.end(text);
+  };
+  if (compressed) {
+    body = compressed;
+    headers['Content-Encoding'] = encoding;
+    headers.Vary = 'Accept-Encoding';
+  }
+  headers['Content-Length'] = body.length;
+  securityHeaders(res);
+  res.writeHead(status, headers);
+  res.end(body);
 }
 
 function sendError(res, status, message, code = 'ERROR', extra = {}) {
@@ -393,6 +413,32 @@ function buildQuery(endpoint, input) {
   return query;
 }
 
+const PROXY_CACHE_TTL = {
+  'api-200752873': 5 * 60_000,
+  'api-200762619': 30_000,
+  'api-200751003': 30_000,
+  'api-200751285': 30_000,
+  'api-strict-rank': 30_000,
+  'api-200762265': 15_000,
+  'api-200762229': 30_000,
+  'api-200762373': 60_000,
+  'api-200751464': 5 * 60_000,
+  'api-200762428': 60_000,
+};
+const PROXY_CACHE_DEFAULT_TTL = 20_000;
+const PROXY_CACHE_AUTH_TTL = 15_000;
+const PROXY_CACHE_MAX_BYTES = 2 * 1024 * 1024;
+
+function proxyCacheTtl(endpoint) {
+  const ttl = PROXY_CACHE_TTL[endpoint.id] || PROXY_CACHE_DEFAULT_TTL;
+  // 需要登录的接口也缓存，但只保留很短时间，避免个人数据过期
+  return endpoint.auth === true ? Math.min(ttl, PROXY_CACHE_AUTH_TTL) : ttl;
+}
+
+function queryCacheKey(query) {
+  return Object.keys(query).sort().map((key) => `${key}=${String(query[key])}`).join('&');
+}
+
 async function handleProxy(req, res) {
   if (!checkOrigin(req)) return sendError(res, 403, '跨站请求被拒绝', 'BAD_ORIGIN');
   const body = await readBody(req, 2 * 1024 * 1024);
@@ -407,19 +453,40 @@ async function handleProxy(req, res) {
   const query = buildQuery(endpoint, inputQuery);
   const method = String(endpoint.method || 'GET').toUpperCase();
   const hasBody = method !== 'GET' && method !== 'HEAD' && inputBody != null;
+  // GET 请求都走短缓存（按用户维度隔离），写操作后整表清空
+  const cacheable = method === 'GET' && !hasBody;
 
   let response;
+  let cacheHit = false;
   try {
-    response = await upstream(endpoint.path, {
-      method,
-      query,
-      body: hasBody ? inputBody : null,
-      token,
-      contentType: endpoint.body?.contentType || null,
-    });
+    if (cacheable) {
+      const userKey = session?.user?.id ? `u${session.user.id}` : 'anon';
+      const key = `${endpoint.id}|${userKey}|${queryCacheKey(query)}`;
+      const result = await apiCache.wrap(key, proxyCacheTtl(endpoint), () => upstream(endpoint.path, {
+        method,
+        query,
+        body: null,
+        token,
+        contentType: endpoint.body?.contentType || null,
+      }), {
+        bytesOf: (value) => Number(value?.bytes) || 0,
+        shouldCache: (value) => value?.ok === true && value.status === 200 && (Number(value.bytes) || 0) <= PROXY_CACHE_MAX_BYTES,
+      });
+      response = result.value;
+      cacheHit = result.hit;
+    } else {
+      response = await upstream(endpoint.path, {
+        method,
+        query,
+        body: hasBody ? inputBody : null,
+        token,
+        contentType: endpoint.body?.contentType || null,
+      });
+    }
   } catch (err) {
     return sendError(res, 502, err.message, err.code || 'UPSTREAM_UNREACHABLE');
   }
+  res.setHeader('X-Cache', cacheable ? (cacheHit ? 'HIT' : 'MISS') : 'BYPASS');
 
   if (response.status === 401) {
     return sendJson(res, 200, {
@@ -432,6 +499,9 @@ async function handleProxy(req, res) {
     });
   }
 
+  // 写操作后清空公共读缓存，避免评论、收藏等修改后读到旧数据。
+  if (method !== 'GET' && method !== 'HEAD' && response.ok) apiCache.clear();
+
   const payload = response.data;
   const isEmpty = payload == null || payload === '' || (typeof payload === 'string' && payload.trim() === '');
   sendJson(res, 200, {
@@ -441,7 +511,8 @@ async function handleProxy(req, res) {
     empty: isEmpty,
     contentType: response.contentType,
     bytes: response.bytes,
-    elapsed: response.elapsed,
+    elapsed: cacheHit ? 0 : response.elapsed,
+    cached: cacheHit,
     endpoint: { id: endpoint.id, name: endpoint.name, method: endpoint.method, path: endpoint.path },
   });
 }
@@ -748,20 +819,45 @@ function serveStatic(req, res, url) {
   }
   const ext = path.extname(file).toLowerCase();
   const type = MIME[ext] || 'application/octet-stream';
-  const etag = `"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+  const compressible = ['.html', '.css', '.js', '.mjs', '.json', '.svg', '.txt', '.map'].includes(ext);
+  const encoding = compressible ? negotiateEncoding(req) : '';
+  const etag = `"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}${encoding ? `-${encoding}` : ''}"`;
   if (req.headers['if-none-match'] === etag) {
     res.writeHead(304, { ETag: etag });
     return res.end();
   }
   securityHeaders(res);
+  const cacheControl = (() => {
+    if (ext === '.apk') return 'no-store, no-cache, must-revalidate';
+    if (['.html', '.css', '.js', '.mjs'].includes(ext)) {
+      const version = url.searchParams.get('v');
+      return version && version === config.version ? 'public, max-age=31536000, immutable' : 'no-cache';
+    }
+    if (pathname.startsWith('/vendor/') || pathname.startsWith('/dancecube/assets/')) {
+      return 'public, max-age=604800, immutable';
+    }
+    if (pathname.startsWith('/img/')) return 'public, max-age=86400';
+    return 'public, max-age=3600';
+  })();
   const headers = {
     'Content-Type': type,
     'Content-Length': stat.size,
     ETag: etag,
-    'Cache-Control': ext === '.apk' ? 'no-store, no-cache, must-revalidate' : ['.html', '.css', '.js', '.mjs'].includes(ext) ? 'no-cache' : 'public, max-age=3600',
+    'Cache-Control': cacheControl,
   };
   if (ext === '.html') {
     headers['Content-Security-Policy'] = "default-src 'self'; img-src 'self' data: https:; media-src 'self' https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self' data:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
+  }
+  if (compressible) {
+    const raw = fs.readFileSync(file);
+    const compressed = compressBuffer(raw, encoding);
+    const body = compressed || raw;
+    headers['Content-Length'] = body.length;
+    headers.Vary = 'Accept-Encoding';
+    if (compressed) headers['Content-Encoding'] = encoding;
+    res.writeHead(200, headers);
+    if (req.method === 'HEAD') return res.end();
+    return res.end(body);
   }
   res.writeHead(200, headers);
   if (req.method === 'HEAD') return res.end();

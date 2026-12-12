@@ -1,6 +1,15 @@
 import { esc, icon, badge, pageHead, notice, toast, setButtonLoading } from '../ui.js';
+import { renderTitleMaker } from './titlemaker.js';
 
 const TOOLS = [
+  {
+    id: 'title-image',
+    title: '标题图制作',
+    desc: '按官方 384×128 规格生成谱面标题图：文字、描边、投影、贴纸与背景，全部在浏览器本地合成。',
+    icon: 'edit',
+    tags: ['384×128', 'PNG 导出', '本地处理'],
+    client: true,
+  },
   {
     id: 'image-cut',
     title: '图片剪裁',
@@ -188,7 +197,7 @@ function renderIndex(view) {
   view.innerHTML = `${pageHead({
     kicker: 'MAKER TOOLKIT',
     title: '谱师工具',
-    desc: '图片剪裁、MC/MCZ 转 TXT、音频转换、ZIP 合并与 NCM 转换，全部在服务端完成。',
+    desc: '标题图、图片剪裁、MC/MCZ 转 TXT、音频转换、ZIP 合并与 NCM 转换。标题图在浏览器本地生成，其余在服务端完成。',
   })}
   <div class="toolkit rise">
     <div class="toolkit__bar">
@@ -196,7 +205,7 @@ function renderIndex(view) {
       <span class="toolkit__bar-meta">${TOOLS.length} 个工具</span>
     </div>
     <div class="toolkit__grid">${TOOLS.map(toolCard).join('')}</div>
-    <div class="notice notice--lime">${icon('shield')}<div>上传文件只用于本次处理，处理完成或失败后服务器会立即删除临时文件。所有工具都有文件大小、数量、频率和并发限制。</div></div>
+    <div class="notice notice--lime">${icon('shield')}<div>标题图制作完全在浏览器内完成，不会上传任何文件；其余工具的上传文件只用于本次处理，处理完成或失败后服务器会立即删除临时文件。所有工具都有文件大小、数量、频率和并发限制。</div></div>
   </div>`;
   return () => {};
 }
@@ -474,6 +483,7 @@ function renderTool(view, ctx, tool) {
 export async function render(view, ctx) {
   const toolId = ctx.params.get('tool');
   const tool = TOOLS.find((item) => item.id === toolId);
+  if (tool?.client) return renderTitleMaker(view, ctx);
   if (tool) return renderTool(view, ctx, tool);
   return renderIndex(view);
 }

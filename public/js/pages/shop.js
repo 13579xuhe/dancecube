@@ -3,7 +3,7 @@ import {
   esc, icon, badge, num, toast, pageHead, emptyState, errorState, loadingBlock,
   openModal, confirmDialog, setButtonLoading, notice, pagination, sectionHead, avatar,
 } from '../ui.js';
-import { chartSongRow, bindChartSongRows } from './charts.js';
+import { chartSongRow, bindChartSongRows, openMakerSearch } from './charts.js';
 
 const RESOURCE_TYPES = [
   { value: '', label: '全部商品' }, { value: 1, label: 'VIP' }, { value: 2, label: '金币' },
@@ -20,8 +20,8 @@ const LANGUAGES = [
 ];
 
 const ORDERS = [
-  { value: '1-2', label: '最新发布' }, { value: '3-2', label: '热度最高' },
-  { value: '2-2', label: '价格从高到低' }, { value: '2-1', label: '价格从低到高' },
+  { value: '1-2', label: '最新发布' }, { value: '2-2', label: '热度最高' },
+  { value: '3-2', label: '价格从高到低' }, { value: '3-1', label: '价格从低到高' },
 ];
 
 function priceText(item) {
@@ -147,6 +147,7 @@ export async function render(view, ctx) {
       <div class="search-field">${icon('search')}<input class="input" id="shopMusicSearch" placeholder="搜索谱面名 / 谱师 / ID" value="${esc(customKeyword)}"></div>
       <select class="select" id="shopMusicLanguage" style="width:120px">${LANGUAGES.map((l) => `<option value="${l.value}" ${String(customLanguage) === String(l.value) ? 'selected' : ''}>${l.label}</option>`).join('')}</select>
       <select class="select" id="shopMusicOrder" style="width:150px">${ORDERS.map((o) => `<option value="${o.value}" ${o.value === customOrder ? 'selected' : ''}>${o.label}</option>`).join('')}</select>
+      <button class="btn btn--soft btn--sm" data-action="shop-maker-search">${icon('user')}谱师ID</button>
       <button class="btn btn--soft btn--sm" data-action="shop-music-refresh">${icon('refresh')}刷新</button>
     </div>
     <div id="shopMusicGrid">${loadingBlock('正在加载自制谱商店')}</div><div id="shopMusicSentinel"></div>`;
@@ -212,6 +213,7 @@ export async function render(view, ctx) {
     });
     panel.querySelector('#shopMusicLanguage')?.addEventListener('change', (event) => { customLanguage = event.target.value; resetAndLoad(); });
     panel.querySelector('#shopMusicOrder')?.addEventListener('change', (event) => { customOrder = event.target.value; resetAndLoad(); });
+    panel.querySelector('[data-action="shop-maker-search"]')?.addEventListener('click', () => openMakerSearch(ctx));
     panel.querySelector('[data-action="shop-music-refresh"]')?.addEventListener('click', () => resetAndLoad());
     load(false);
   };

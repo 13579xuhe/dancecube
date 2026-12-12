@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-04T15:34:57.242Z",
   "source": "https://dancecube.apifox.cn/llms.txt",
   "upstream": "https://dancedemo.shenghuayule.com/Dance",
-  "count": 70,
+  "count": 72,
   "categories": [
     {
       "key": "User",
@@ -1733,6 +1733,75 @@
       "order": 2
     },
     {
+      "id": "api-comment-score",
+      "category": "MusicData",
+      "categoryLabel": "谱面",
+      "name": "回复 自制谱评论",
+      "title": "回复自制谱评论",
+      "method": "POST",
+      "path": "/api/MusicData/CommentScore",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "谱面 / 歌曲 ID",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "score",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "评论评分",
+          "description": "回复评论时使用原评论的评分",
+          "default": 0
+        }
+      ],
+      "body": {
+        "contentType": "application/json",
+        "schemaType": "object",
+        "fields": [
+          {
+            "name": "Content",
+            "required": true,
+            "type": "string",
+            "description": "",
+            "label": "内容（支持 HTML）"
+          },
+          {
+            "name": "ParentID",
+            "required": true,
+            "type": "integer",
+            "description": "",
+            "label": "父评论 TopicID"
+          }
+        ],
+        "requestExample": {
+          "Content": "<p>回复内容</p>",
+          "ParentID": 608033
+        }
+      },
+      "responseExample": null,
+      "responseFields": [],
+      "responseType": "json",
+      "description": "谱师回复自己谱面下的评论，评分使用被回复评论的 Score。",
+      "danger": true,
+      "meta": {
+        "label": "谱面",
+        "icon": "disc",
+        "color": "#38f0ff",
+        "order": 2,
+        "desc": "官谱、自制谱、评分、评论与兑换码"
+      },
+      "docUrl": "",
+      "sourceIndex": 25,
+      "order": 2
+    },
+    {
       "id": "api-250431449",
       "category": "MusicData",
       "categoryLabel": "谱面",
@@ -2866,7 +2935,7 @@
           "required": false,
           "type": "integer",
           "label": "排序字段",
-          "description": "1-时间，2-价格，3-热度",
+          "description": "1-时间，2-热度（点赞数），3-价格",
           "default": 1
         },
         {
@@ -4662,6 +4731,76 @@
       "docUrl": "https://dancecube.apifox.cn/",
       "sourceIndex": 994,
       "order": 3
+    },
+    {
+      "id": "api-strict-rank",
+      "category": "User",
+      "categoryLabel": "玩家",
+      "name": "获取 指定歌曲专业模式排行榜",
+      "title": "指定歌曲专业模式排行",
+      "method": "GET",
+      "path": "/api/User/GetStrictRankByMusicID",
+      "auth": true,
+      "params": [
+        {
+          "name": "musicId",
+          "in": "query",
+          "required": true,
+          "type": "integer",
+          "label": "谱面 / 歌曲 ID",
+          "description": "",
+          "default": null
+        },
+        {
+          "name": "lvNew",
+          "in": "query",
+          "required": false,
+          "type": "integer",
+          "label": "难度（新版）",
+          "description": "11-经典基础，12-经典进阶，13-经典专家，14-经典大师，15-经典传奇，101-秀基础，102-秀进阶，103-秀专家，104-秀大师，105-秀传奇",
+          "default": 15
+        },
+        {
+          "name": "machineRank",
+          "in": "query",
+          "required": false,
+          "type": "boolean",
+          "label": "机台排行",
+          "description": "",
+          "default": false
+        }
+      ],
+      "body": null,
+      "responseExample": [
+        {
+          "AllComFlag": "1",
+          "AllScore": "0",
+          "ComCount": 946,
+          "LvCityName": "湖南省常德市",
+          "LvIndex": 1,
+          "LvName": "Tank 儿歌王子",
+          "LvURL": "",
+          "MissCount": 0,
+          "PercentScore": "99.78",
+          "Score": 94396,
+          "Time": "2026-11-15 11:46",
+          "UserID": 627296
+        }
+      ],
+      "responseFields": [],
+      "responseType": "json",
+      "description": "官方单曲「专业模式」排行榜，参数与 GetRankByMusicID 完全一致，只返回专业模式的成绩；未开启专业模式的成绩不会出现在这里。",
+      "danger": false,
+      "meta": {
+        "label": "玩家",
+        "icon": "user",
+        "color": "#7cff6b",
+        "order": 1,
+        "desc": "玩家资料、背包、记录、收藏与设置"
+      },
+      "docUrl": "",
+      "sourceIndex": 71,
+      "order": 1
     }
   ]
 }

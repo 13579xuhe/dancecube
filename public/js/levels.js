@@ -43,7 +43,7 @@ export function parseChartLevels(item) {
     const code = Number(raw?.MusicLevNew ?? raw?.MusicLev);
     const level = Number(raw?.MusicLevel);
     if (!Number.isFinite(code) || code <= 0) continue;
-    if (!Number.isFinite(level) || level <= 0) continue;
+    if (!Number.isFinite(level) || level < 0) continue;
     const mode = code >= 100 && code < 200 ? 'show' : 'classic';
     const key = `${mode}:${level}`;
     if (seen.has(key)) continue;

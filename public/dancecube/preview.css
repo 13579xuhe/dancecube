@@ -99,6 +99,18 @@ body {
   letter-spacing: 0.04em; pointer-events: none;
   backdrop-filter: blur(6px);
 }
+.combo-live {
+  position: absolute; left: 10px; bottom: 10px; z-index: 3;
+  display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 4px 10px; border-radius: 8px;
+  border: 1px solid rgba(182, 255, 59, 0.24);
+  background: rgba(3, 6, 13, 0.68);
+  box-shadow: 0 0 16px rgba(182, 255, 59, 0.1);
+  color: var(--lime); font-family: ui-monospace, monospace;
+  pointer-events: none; backdrop-filter: blur(6px);
+}
+.combo-live span { color: var(--muted); font-size: 8px; letter-spacing: 0.12em; }
+.combo-live b { color: var(--lime); font-size: 20px; font-weight: 800; line-height: 1; }
 .speed { flex: 1 1 190px; }
 .speed input { flex: 1; min-width: 70px; accent-color: var(--lime); }
 .speed b { min-width: 28px; color: var(--lime); font-family: ui-monospace, monospace; font-size: 10px; }
@@ -114,6 +126,8 @@ body {
   .level-button { height: 29px; min-width: 90px; max-width: 145px; }
   .level-menu { min-width: 128px; max-width: 172px; max-height: 150px; }
   .play { min-width: 72px; height: 30px; padding: 0 10px; }
+  .combo-live { left: 8px; bottom: 8px; padding: 3px 7px; }
+  .combo-live b { font-size: 17px; }
   .speed { flex: 1 1 100%; order: 4; }
   .volume { flex: 1 1 100%; order: 5; }
   .progress { flex: 1 1 100%; order: 6; min-width: 0; }

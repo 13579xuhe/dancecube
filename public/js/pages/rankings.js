@@ -1,7 +1,7 @@
 import { api } from '../api.js';
 import {
   esc, icon, badge, num, toast, emptyState, errorState, loadingBlock,
-  pagination, avatar, notice, sectionHead, dateText,
+  pagination, avatar, notice, sectionHead, dateText, createDropdown,
 } from '../ui.js';
 import { openRankModal } from './charts.js';
 import { levelPillsHtml } from '../levels.js';
@@ -57,7 +57,7 @@ export async function render(view, ctx) {
   let tab = TABS.some((t) => t.key === ctx.params.get('tab')) ? ctx.params.get('tab') : 'nation';
   let nationPage = 1;
   let nationTotal = 1;
-  let nationFilter = { musicIndex: 1, keyword: '', isStrict: false, machineRank: false };
+  let nationFilter = { musicIndex: 1, keyword: '', isStrict: false };
   let teamPage = 1;
   let teamTotal = 1;
 
@@ -86,24 +86,28 @@ export async function render(view, ctx) {
     if (!session.authenticated) { panel.innerHTML = loginPrompt(); return; }
     panel.innerHTML = `<div class="rank-search-row">
       <div class="search-field">${icon('search')}<input class="input" id="nationKeyword" placeholder="搜索歌曲名 / 谱师" value="${esc(nationFilter.keyword)}"></div>
+      <div class="row-slot" id="nationIndexSlot"></div>
+      <label class="check rank-strict"><input type="checkbox" id="nationStrict" ${nationFilter.isStrict ? 'checked' : ''}> 专业模式</label>
       <button class="btn btn--primary btn--sm" data-action="nation-load">${icon('search')}查询</button>
-    </div>
-    <div class="rank-filter-row">
-      <select class="select" id="nationIndex">${MUSIC_INDEX.map((m) => `<option value="${m.value}" ${String(nationFilter.musicIndex) === String(m.value) ? 'selected' : ''}>${m.label}</option>`).join('')}</select>
-      <label class="check"><input type="checkbox" id="nationStrict" ${nationFilter.isStrict ? 'checked' : ''}> 专业模式</label>
-      <label class="check"><input type="checkbox" id="nationMachine" ${nationFilter.machineRank ? 'checked' : ''}> 机台排行</label>
     </div>
     <div id="nationList">${loadingBlock('正在加载全国歌曲榜')}</div>
     <div id="nationPager"></div>`;
+    const indexPicker = createDropdown({
+      options: MUSIC_INDEX,
+      value: nationFilter.musicIndex,
+      ariaLabel: '歌曲分类',
+      onChange: (next) => { nationFilter.musicIndex = next; nationPage = 1; load(); },
+    });
+    panel.querySelector('#nationIndexSlot')?.appendChild(indexPicker.el);
     const load = async () => {
       const box = panel.querySelector('#nationList');
       if (!box) return;
-      box.innerHTML = loadingBlock('正在加载全国歌曲榜');
+      box.innerHTML = loadingBlock(nationFilter.isStrict ? '正在加载专业模式榜单' : '正在加载全国歌曲榜');
       const query = { page: nationPage, pagesize: 12 };
       if (nationFilter.musicIndex !== '') query.musicIndex = nationFilter.musicIndex;
       if (nationFilter.keyword) query.keyword = nationFilter.keyword;
+      // 官方接口用 isStrict 区分「专业模式」；未勾选时不传，走默认普通榜
       if (nationFilter.isStrict) query.isStrict = true;
-      if (nationFilter.machineRank) query.machineRank = true;
       const res = await api.proxy('api-200751003', query).catch((err) => ({ ok: false, error: err.message }));
       if (!box.isConnected) return;
       if (!res.ok) {
@@ -127,7 +131,7 @@ export async function render(view, ctx) {
           </div>
         </div>`;
       }).join('')}</div>
-      <div class="fs-11 faint" style="margin-top:10px">共 ${num(total)} 首歌曲 · 第 ${nationPage} / ${nationTotal} 页</div>`;
+      <div class="fs-11 faint" style="margin-top:10px">${nationFilter.isStrict ? '<b style="color:var(--lime)">专业模式</b> · ' : ''}共 ${num(total)} 首歌曲 · 第 ${nationPage} / ${nationTotal} 页</div>`;
       panel.querySelector('#nationPager').innerHTML = pagination(nationPage, nationTotal, 'nation-page');
       panel.querySelectorAll('[data-action="nation-page"]').forEach((btn) => btn.addEventListener('click', () => { nationPage = Number(btn.dataset.page); load(); }));
       panel.querySelectorAll('[data-nation-song]').forEach((card) => card.addEventListener('click', () => {
@@ -139,19 +143,13 @@ export async function render(view, ctx) {
       }));
     };
     const readFilter = () => {
-      nationFilter = {
-        keyword: panel.querySelector('#nationKeyword')?.value.trim() || '',
-        musicIndex: panel.querySelector('#nationIndex')?.value || '',
-        isStrict: panel.querySelector('#nationStrict')?.checked || false,
-        machineRank: panel.querySelector('#nationMachine')?.checked || false,
-      };
+      nationFilter.keyword = panel.querySelector('#nationKeyword')?.value.trim() || '';
+      nationFilter.isStrict = Boolean(panel.querySelector('#nationStrict')?.checked);
       nationPage = 1;
     };
     panel.querySelector('[data-action="nation-load"]')?.addEventListener('click', () => { readFilter(); load(); });
     panel.querySelector('#nationKeyword')?.addEventListener('keydown', (event) => { if (event.key === 'Enter') { readFilter(); load(); } });
-    panel.querySelector('#nationIndex')?.addEventListener('change', () => { readFilter(); load(); });
     panel.querySelector('#nationStrict')?.addEventListener('change', () => { readFilter(); load(); });
-    panel.querySelector('#nationMachine')?.addEventListener('change', () => { readFilter(); load(); });
     load();
   };
 
@@ -164,24 +162,41 @@ export async function render(view, ctx) {
       </div>
       <div class="song-search-row">
         <input class="input" id="songId" inputmode="numeric" value="${esc(preset)}" placeholder="歌曲 / 谱面 ID">
-        <select class="select" id="songLevel">${LEVELS.map((l) => `<option value="${l.value}">${l.label}</option>`).join('')}</select>
+        <div class="row-slot" id="songLevelSlot"></div>
         <button class="btn btn--primary btn--sm" data-action="song-load">${icon('search')}查询</button>
       </div>
-      <label class="check song-machine-check"><input type="checkbox" id="songMachine"> 机台排行</label>
+      <div class="song-flags">
+        <label class="check"><input type="checkbox" id="songStrict"> 专业模式</label>
+        <label class="check"><input type="checkbox" id="songMachine"> 机台排行</label>
+      </div>
     </div>
     <div id="songList" style="margin-top:16px"></div>`;
+    const levelPicker = createDropdown({
+      options: LEVELS,
+      value: LEVELS[0].value,
+      ariaLabel: '难度',
+    });
+    panel.querySelector('#songLevelSlot')?.appendChild(levelPicker.el);
     const load = async () => {
       const box = panel.querySelector('#songList');
       const musicId = panel.querySelector('#songId').value.trim();
       if (!/^\d+$/.test(musicId)) { toast('请输入数字歌曲 ID', 'warn'); return; }
-      const lv = panel.querySelector('#songLevel').value;
+      const lv = levelPicker.value;
       const machine = panel.querySelector('#songMachine').checked;
-      box.innerHTML = loadingBlock('正在加载单曲排行');
-      const res = await api.proxy('api-200751285', { musicId, lvNew: lv, machineRank: machine }).catch((err) => ({ ok: false, error: err.message }));
+      const strict = Boolean(panel.querySelector('#songStrict')?.checked);
+      box.innerHTML = loadingBlock(strict ? '正在加载专业模式排行' : '正在加载单曲排行');
+      // 专业模式走官方专用接口 GetStrictRankByMusicID
+      const endpoint = strict ? 'api-strict-rank' : 'api-200751285';
+      const res = await api.proxy(endpoint, { musicId, lvNew: lv, machineRank: machine }).catch((err) => ({ ok: false, error: err.message }));
       if (!box.isConnected) return;
       if (!res.ok) { box.innerHTML = errorState(res.error); return; }
       const list = Array.isArray(res.data) ? res.data : [];
-      if (!list.length) { box.innerHTML = emptyState('这个难度还没有上榜成绩', '换一个难度、歌曲 ID，或确认该谱面存在。', '', 'trophy'); return; }
+      if (!list.length) {
+        box.innerHTML = strict
+          ? emptyState('这个难度还没有专业模式成绩', '该排行只统计开启专业模式后的成绩，换一个难度或取消专业模式试试。', '', 'trophy')
+          : emptyState('这个难度还没有上榜成绩', '换一个难度、歌曲 ID，或确认该谱面存在。', '', 'trophy');
+        return;
+      }
       box.innerHTML = `<div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>玩家</th><th>分数</th><th>准确率</th><th>Combo</th><th>Miss</th><th>时间</th></tr></thead><tbody>
         ${list.slice(0, 100).map((row) => `<tr>
           <td class="table__rank ${row.LvIndex === 1 ? 'top1' : row.LvIndex === 2 ? 'top2' : row.LvIndex === 3 ? 'top3' : ''}">${esc(row.LvIndex)}</td>
@@ -192,8 +207,10 @@ export async function render(view, ctx) {
           <td class="table__num">${num(row.MissCount)}</td>
           <td class="fs-11 faint">${esc(row.Time || '')}</td>
         </tr>`).join('')}
-      </tbody></table></div><div class="fs-11 faint" style="margin-top:8px">共 ${list.length} 条成绩</div>`;
+      </tbody></table></div><div class="fs-11 faint" style="margin-top:8px">${strict ? '<b style="color:var(--lime)">专业模式</b> · ' : ''}共 ${list.length} 条成绩</div>`;
     };
+    panel.querySelector('#songStrict')?.addEventListener('change', load);
+    panel.querySelector('#songMachine')?.addEventListener('change', load);
     panel.querySelector('[data-action="song-load"]')?.addEventListener('click', load);
     panel.querySelector('#songId')?.addEventListener('keydown', (event) => { if (event.key === 'Enter') load(); });
     load();

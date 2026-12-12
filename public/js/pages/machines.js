@@ -5,6 +5,22 @@ import {
 } from '../ui.js';
 import { TileMap } from '../map.js';
 
+/* 省市数据包（约 170KB）改为按需加载：进入机台页后台下载，不阻塞首屏 */
+let chinaAreaPromise = null;
+function ensureChinaArea() {
+  if (window.provincesCities) return Promise.resolve(true);
+  if (chinaAreaPromise) return chinaAreaPromise;
+  chinaAreaPromise = new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = '/vendor/china-area.js';
+    script.async = true;
+    script.onload = () => resolve(Boolean(window.provincesCities));
+    script.onerror = () => { chinaAreaPromise = null; resolve(false); };
+    document.head.appendChild(script);
+  });
+  return chinaAreaPromise;
+}
+
 const CITIES = [
   { name: '上海', lng: 121.4737, lat: 31.2304 },
   { name: '北京', lng: 116.4074, lat: 39.9042 },
@@ -327,7 +343,14 @@ export async function render(view, ctx) {
       if (districtSelect.value) applyRegion();
     });
   };
-  setupRegionPicker();
+  // 省市选择器依赖 china-area.js：已加载则立即初始化，否则后台加载完成后初始化
+  if (window.provincesCities) {
+    setupRegionPicker();
+  } else {
+    ensureChinaArea().then((ready) => {
+      if (ready && !destroyed && view.isConnected) setupRegionPicker();
+    });
+  }
 
   view.querySelector('[data-action="machine-locate"]')?.addEventListener('click', () => locate(true));
   view.querySelector('[data-action="machine-params-top"]')?.addEventListener('click', () => openParamsPrompt(ctx));

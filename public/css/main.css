@@ -1922,6 +1922,8 @@ audio { filter: saturate(0.8); border-radius: 8px; }
 .shop-song-buy { flex: none; height: 24px; font-size: 9px; padding: 0 7px; }
 .shop-song-meta { display: flex; gap: 8px; min-width: 0; overflow: hidden; font-size: 9px; color: var(--text-soft); white-space: nowrap; }
 .shop-song-meta span { overflow: hidden; text-overflow: ellipsis; }
+.shop-song-owner { border: 0; padding: 0; background: none; font: inherit; text-align: left; color: var(--cyan); text-decoration: none; cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+.shop-song-owner:hover { text-decoration: underline; }
 .shop-song-bottom { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .shop-song-levels { display: flex; gap: 2px; min-width: 0; overflow: hidden; }
 .shop-song-levels .level-pill { height: 16px; padding: 0 4px; font-size: 8px; flex: none; }
@@ -1958,6 +1960,8 @@ audio { filter: saturate(0.8); border-radius: 8px; }
 
 .chart-owner { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .chart-owner .ico { flex: none; }
+.chart-owner--link { border: 0; padding: 0; background: none; font: inherit; color: var(--cyan); text-decoration: none; cursor: pointer; }
+.chart-owner--link:hover { text-decoration: underline; }
 
 
 .account-card .stat-card__num { font-size: 13px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.04em; }
@@ -2872,3 +2876,118 @@ body.world-chat-active .world-login { flex: 0 0 auto; }
   .tool-file__preview { width: 54px; height: 54px; }
   .tool-summary { grid-template-columns: 1fr 1fr; }
 }
+
+/* ============================================================
+   自定义下拉（替代原生 select 的白色弹层）
+   ============================================================ */
+.dropdown { position: relative; display: inline-flex; min-width: 0; }
+.dropdown__btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 9px 0 12px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface-2); color: var(--text-soft);
+  font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em;
+  cursor: pointer; white-space: nowrap;
+  transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.dropdown__btn:hover { border-color: var(--line-strong); background: var(--surface-3); color: var(--text); }
+.dropdown__btn:focus-visible { outline: 2px solid rgba(182, 255, 59, 0.45); outline-offset: 2px; }
+.dropdown.is-open .dropdown__btn {
+  border-color: rgba(182, 255, 59, 0.5);
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: 0 0 0 3px rgba(182, 255, 59, 0.08);
+}
+.dropdown__text { overflow: hidden; text-overflow: ellipsis; }
+.dropdown__chevron { width: 13px; height: 13px; flex: none; color: var(--muted); transition: transform .2s ease, color .2s ease; }
+.dropdown.is-open .dropdown__chevron { transform: rotate(180deg); color: var(--lime); }
+.dropdown__menu {
+  position: fixed; z-index: 1400; overflow-x: hidden;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.25);
+  max-height: min(320px, 62vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: dropdownIn .15s ease-out;
+}
+.dropdown__menu::-webkit-scrollbar { width: 6px; }
+.dropdown__menu::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 3px; }
+@keyframes dropdownIn { from { opacity: 0; transform: translateY(-5px) scale(0.98); } to { opacity: 1; transform: none; } }
+.dropdown__item {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 8px 10px; margin: 1px 0;
+  border: 0; border-radius: 8px; background: none;
+  color: var(--text-soft); font-family: inherit; font-size: 12px; font-weight: 600;
+  text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+  transition: background .14s ease, color .14s ease;
+}
+.dropdown__item:hover { background: var(--surface-3); color: var(--text); }
+.dropdown__item.is-active { color: var(--lime); background: var(--lime-soft); font-weight: 800; }
+.dropdown__item.is-active::after {
+  content: ''; margin-left: auto; width: 6px; height: 6px; flex: none;
+  border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px var(--lime);
+}
+
+/* 排行榜：分类 + 查询同一行 */
+.rank-search-row { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.rank-search-row .search-field { flex: 1 1 auto; min-width: 0; }
+.rank-search-row .dropdown { flex: 0 0 auto; }
+.rank-search-row .dropdown__btn { height: 34px; font-size: 10.5px; padding: 0 8px 0 10px; gap: 6px; }
+.rank-search-row .dropdown__chevron { width: 12px; height: 12px; }
+.rank-search-row .btn { flex: 0 0 auto; }
+
+/* 单曲排行：ID + 难度 + 查询同一行 */
+.song-search-row { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; margin-top: 16px; }
+.song-search-row .input { flex: 1 1 auto; min-width: 0; }
+.song-search-row .dropdown { flex: 0 0 auto; }
+.song-search-row .dropdown__btn { height: 34px; font-size: 11px; }
+
+/* 单曲排行弹窗：难度 + 专业模式 + 机台排行 一行 */
+.rank-modal-tools {
+  display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.rank-modal-tools .row-slot { flex: 0 0 auto; }
+.rank-modal-tools .check { flex: 0 0 auto; font-size: 11px; white-space: nowrap; gap: 6px; }
+.rank-modal-tools .dropdown__btn { height: 32px; font-size: 11px; }
+
+@media (max-width: 700px) {
+  .rank-search-row { flex-wrap: wrap; }
+  .rank-search-row .search-field { flex: 1 1 160px; }
+  .rank-modal-tools { gap: 8px; }
+  .rank-modal-tools .rank-modal-tools__hint { display: none; }
+}
+/* 下拉在行内的占位容器 */
+.row-slot { display: flex; flex: 0 0 auto; min-width: 0; }
+/* 排行榜：专业模式开关（与分类、查询同一行） */
+.rank-search-row .check.rank-strict {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  white-space: nowrap;
+  padding: 0 2px;
+  color: var(--text-soft);
+}
+.rank-search-row .check.rank-strict input { width: 14px; height: 14px; }
+@media (max-width: 700px) {
+  .rank-search-row .check.rank-strict { order: 4; flex: 1 1 100%; }
+}
+/* 单曲排行弹窗：专业模式说明 */
+.rank-modal-note {
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 200, 87, 0.35);
+  background: rgba(255, 200, 87, 0.08);
+  color: var(--amber);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+/* 单曲排行：专业模式 / 机台排行 一行 */
+.song-flags { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+.song-flags .check { font-size: 11px; }

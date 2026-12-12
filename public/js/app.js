@@ -1,34 +1,44 @@
 import { api, ApiError } from './api.js';
 import { esc, icon, avatar, toast } from './ui.js';
-import * as home from './pages/home.js';
-import * as player from './pages/player.js';
-import * as charts from './pages/charts.js';
-import * as rankings from './pages/rankings.js';
-import * as shop from './pages/shop.js';
-import * as machines from './pages/machines.js';
-import * as community from './pages/community.js';
-import * as team from './pages/team.js';
-import * as maker from './pages/maker.js';
-import * as toolkit from './pages/toolkit.js';
-import * as login from './pages/login.js';
-import * as about from './pages/about.js';
-import * as admin from './pages/admin.js';
+
+/* 页面按需加载：首次访问只下载当前页面模块，其余在悬停/空闲时预取 */
+const BUILD = new URL(import.meta.url).searchParams.get('v') || '';
+const loadPage = (name) => import(`./pages/${name}.js${BUILD ? `?v=${BUILD}` : ''}`);
 
 const ROUTES = {
-  home: { page: home, label: '概览', kicker: 'DASHBOARD', icon: 'home' },
-  player: { page: player, label: '玩家档案', kicker: 'PLAYER', icon: 'user' },
-  charts: { page: charts, label: '谱面库', kicker: 'MUSIC LIBRARY', icon: 'disc' },
-  rankings: { page: rankings, label: '排行榜', kicker: 'RANKINGS', icon: 'trophy' },
-  shop: { page: shop, label: '商店', kicker: 'SHOP', icon: 'bag' },
-  machines: { page: machines, label: '机台', kicker: 'MACHINES', icon: 'machine' },
-  community: { page: community, label: '社区', kicker: 'COMMUNITY', icon: 'chat' },
-  team: { page: team, label: '战队', kicker: 'TEAM', icon: 'shield' },
-  maker: { page: maker, label: '谱师中心', kicker: 'CREATOR', icon: 'wand' },
-  toolkit: { page: toolkit, label: '谱师工具', kicker: 'MAKER TOOLKIT', icon: 'layers' },
-  login: { page: login, label: '登录', kicker: 'ACCOUNT', icon: 'key' },
-  about: { page: about, label: '关于', kicker: 'ABOUT', icon: 'info' },
-  admin: { page: admin, label: '管理后台', kicker: 'ADMIN', icon: 'lock' },
+  home: { load: () => loadPage('home'), label: '概览', kicker: 'DASHBOARD', icon: 'home' },
+  player: { load: () => loadPage('player'), label: '玩家档案', kicker: 'PLAYER', icon: 'user' },
+  charts: { load: () => loadPage('charts'), label: '谱面库', kicker: 'MUSIC LIBRARY', icon: 'disc' },
+  rankings: { load: () => loadPage('rankings'), label: '排行榜', kicker: 'RANKINGS', icon: 'trophy' },
+  shop: { load: () => loadPage('shop'), label: '商店', kicker: 'SHOP', icon: 'bag' },
+  machines: { load: () => loadPage('machines'), label: '机台', kicker: 'MACHINES', icon: 'machine' },
+  community: { load: () => loadPage('community'), label: '社区', kicker: 'COMMUNITY', icon: 'chat' },
+  team: { load: () => loadPage('team'), label: '战队', kicker: 'TEAM', icon: 'shield' },
+  maker: { load: () => loadPage('maker'), label: '谱师中心', kicker: 'CREATOR', icon: 'wand' },
+  toolkit: { load: () => loadPage('toolkit'), label: '谱师工具', kicker: 'MAKER TOOLKIT', icon: 'layers' },
+  login: { load: () => loadPage('login'), label: '登录', kicker: 'ACCOUNT', icon: 'key' },
+  about: { load: () => loadPage('about'), label: '关于', kicker: 'ABOUT', icon: 'info' },
+  admin: { load: () => loadPage('admin'), label: '管理后台', kicker: 'ADMIN', icon: 'lock' },
 };
+
+/** 预热某个路由的模块（同一模块只加载一次） */
+const pagePromises = new Map();
+function prefetchRoute(route) {
+  const meta = ROUTES[route];
+  if (!meta) return null;
+  if (!pagePromises.has(route)) {
+    const task = meta.load().catch(() => {
+      pagePromises.delete(route);
+      return null;
+    });
+    pagePromises.set(route, task);
+  }
+  return pagePromises.get(route);
+}
+
+function routeModule(route) {
+  return prefetchRoute(route) || ROUTES.home.load();
+}
 
 const NAV_GROUPS = [
   { title: '主控台', links: ['home', 'player', 'charts', 'rankings'] },
@@ -459,7 +469,8 @@ async function renderRoute() {
   };
 
   try {
-    const page = meta.page;
+    const page = await routeModule(actualRoute);
+    if (!page || typeof page.render !== 'function') throw new Error('页面模块加载失败');
     const result = await page.render(view, ctx);
     if (typeof result === 'function') state.destroy = result;
     if (token !== state.renderToken) return;
@@ -478,6 +489,15 @@ async function renderRoute() {
 }
 
 function bindGlobalEvents() {
+  // 悬停 / 触摸到导航时提前加载目标页面模块
+  const prefetchFromEvent = (event) => {
+    const nav = event.target?.closest?.('[data-nav]');
+    if (nav) prefetchRoute(nav.dataset.nav);
+  };
+  document.addEventListener('pointerover', prefetchFromEvent, { passive: true });
+  document.addEventListener('focusin', prefetchFromEvent);
+  document.addEventListener('touchstart', prefetchFromEvent, { passive: true });
+
   document.addEventListener('click', async (event) => {
     const apkLink = event.target.closest('a[href*="/download/"][href$=".apk"], a[href$=".apk"]');
     if (apkLink && window.AndroidDownloader && typeof window.AndroidDownloader.download === 'function') {
@@ -643,16 +663,32 @@ async function boot() {
   const blocked = await checkAppUpdate();
   if (blocked) return;
   renderShell();
-  await renderRoute();
+  // 先让骨架屏可见，再等页面数据，避免整屏 loading 盖住首屏
+  const routePromise = renderRoute();
   const boot = document.getElementById('bootScreen');
-  boot.classList.add('done');
-  setTimeout(() => boot.remove(), 600);
+  requestAnimationFrame(() => {
+    boot.classList.add('done');
+    setTimeout(() => boot.remove(), 500);
+    // 空闲时预取两个最常用页面，后续点击秒开（不抢首屏带宽）
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
+    idle(() => {
+      prefetchRoute('player');
+      prefetchRoute('charts');
+    }, { timeout: 2500 });
+  });
+  await routePromise;
   if (api.session?.authenticated) {
     api.health().then((h) => {
       if (h.upstreamOk === false) toast('数据服务暂时不可用，部分功能可能失败', 'warn', 5000);
     }).catch(() => {});
   }
 }
+
+// 首屏路由尽早开始下载，与 api.js / ui.js 并行
+try {
+  const initial = parseHash();
+  if (ROUTES[initial.route]) prefetchRoute(initial.route);
+} catch { /* ignore */ }
 
 boot();
 

@@ -12,6 +12,8 @@
   const playBtn = $('play');
   const fpsBadge = $('fpsBadge');
   const fpsLive = $('fpsLive');
+  const comboLive = $('comboLive');
+  const comboValue = $('comboValue');
   const speedInput = $('speed');
   const speedValue = $('speedValue');
   const volumeInput = $('volume');
@@ -57,9 +59,14 @@
   let soundVolume = 1;
   let soundNext = 0;
   let soundLast = 0;
+  let comboIndex = 0;
+  let comboCount = 0;
+  let comboTime = 0;
+  const scheduledSounds = new Set();
   let activeHoldMulti = false;
   let activeHold = false;
   let activeZeroHold = false;
+  let deviceWatchBound = false;
 
   const LOOK_TEXTURE_URLS = {
     'guangbiaoa.png': '/dancecube/assets/look/10063.png',
@@ -131,19 +138,19 @@
 
   function findSvFile(chartFile) {
     if (!svFiles.length) return null;
-    const code = String(chartFile?.MusicLev ?? chartFile?.MusicLevNew ?? '');
-    const matched = svFiles.find((file) => String(file.MusicLev ?? file.MusicLevNew ?? '') === code);
+    const code = String(chartFile?.MusicLevNew ?? chartFile?.MusicLev ?? '');
+    const matched = svFiles.find((file) => String(file.MusicLevNew ?? file.MusicLev ?? '') === code);
     if (matched) return matched;
     return svFiles.length === 1 ? svFiles[0] : null;
   }
 
   function levelLabel(file) {
     const map = new Map((detail?.LevelList || []).map((item) => [String(item.MusicLevNew ?? item.MusicLev), item]));
-    const code = Number(file?.MusicLev ?? file?.MusicLevNew);
+    const code = Number(file?.MusicLevNew ?? file?.MusicLev);
     const meta = map.get(String(code)) || {};
     const level = Number(meta.MusicLevel ?? file?.MusicLevel);
     const mode = code >= 100 && code < 200 ? '秀' : '经典';
-    return Number.isFinite(level) && level > 0 ? `${mode} Lv.${level}` : `${mode} ${code || ''}`.trim();
+    return Number.isFinite(level) && level >= 0 ? `${mode} Lv.${level}` : `${mode} ${code || ''}`.trim();
   }
 
   function updateLevelLabel() {
@@ -232,7 +239,7 @@
   function buildItems() {
     nodes = C.scrollNodes(chart);
     chords = C.chordHighlights(chart.notes);
-    items = chart.notes.map((note) => {
+    const mapped = chart.notes.map((note) => {
       const time = C.beatToTime(chart, note.beat);
       const end = note.end === null ? null : C.beatToTime(chart, note.end);
       return {
@@ -246,6 +253,51 @@
         endScroll: end === null ? null : C.scrollIntegral(nodes, 0, end),
       };
     }).sort((a, b) => a.time - b.time || a.lane - b.lane);
+
+    // 同一轨道、几乎同一时刻的重复音符只保留一个：优先真实音符，其次保留更长的长条。
+    const deduped = [];
+    const seen = new Map();
+    for (const item of mapped) {
+      const key = `${item.lane}:${Math.round(item.time * 1000)}`;
+      const existing = seen.get(key);
+      if (!existing) {
+        seen.set(key, item);
+        deduped.push(item);
+        continue;
+      }
+      const existingLen = existing.end === null ? -1 : existing.end - existing.time;
+      const itemLen = item.end === null ? -1 : item.end - item.time;
+      const better = (item.fake ? 0 : 1) > (existing.fake ? 0 : 1)
+        || ((item.fake ? 0 : 1) === (existing.fake ? 0 : 1) && itemLen > existingLen + 1e-9);
+      if (better) {
+        const index = deduped.indexOf(existing);
+        if (index >= 0) deduped[index] = item;
+        seen.set(key, item);
+      }
+    }
+    items = deduped;
+    resetCombo();
+  }
+
+  function resetCombo() {
+    comboIndex = 0;
+    comboCount = 0;
+    comboTime = 0;
+    if (comboValue) comboValue.textContent = '0';
+  }
+
+  function updateCombo(time) {
+    if (!Number.isFinite(time)) return;
+    if (time < comboTime - 0.02) resetCombo();
+    while (comboIndex < items.length && items[comboIndex].time <= time + 1e-4) {
+      const item = items[comboIndex];
+      comboIndex += 1;
+      if (!item.fake) comboCount += 1;
+    }
+    comboTime = time;
+    if (comboValue && comboValue.textContent !== String(comboCount)) {
+      comboValue.textContent = String(comboCount);
+    }
   }
 
   function draw() {
@@ -263,7 +315,10 @@
     ctx.fillStyle = '#05070f';
     ctx.fillRect(0, 0, width, height);
 
-    const time = audio ? Number(audio.currentTime) || 0 : 0;
+    const rawTime = audio ? Number(audio.currentTime) || 0 : 0;
+    // 画面按输出延迟整体后移，和耳机/扬声器里实际听到的音乐、打击声对齐。
+    const time = Math.max(0, rawTime - outputLatencySeconds());
+    updateCombo(time);
     const layout = P.layout(width, height, baseSkin, {});
     P.drawFrame(ctx, baseSkin, layout);
     const speed = Number(speedInput.value) || 8.5;
@@ -325,11 +380,24 @@
     return soundBus;
   }
 
-  function keySound() {
+  function trackScheduled(node) {
+    scheduledSounds.add(node);
+    node.addEventListener('ended', () => scheduledSounds.delete(node), { once: true });
+    return node;
+  }
+
+  function cancelScheduledSounds() {
+    for (const node of scheduledSounds) {
+      try { node.stop(); } catch { /* ignore */ }
+    }
+    scheduledSounds.clear();
+  }
+
+  function keySound(when = null) {
     if (!audioCtx || audioCtx.state !== 'running') return;
     const output = soundOutput();
     if (!output) return;
-    const now = audioCtx.currentTime;
+    const now = Number.isFinite(when) ? when : audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'triangle';
@@ -341,6 +409,7 @@
     osc.connect(gain).connect(output);
     osc.start(now);
     osc.stop(now + 0.055);
+    trackScheduled(osc);
   }
 
   function makeHitNoise() {
@@ -354,11 +423,11 @@
     return buffer;
   }
 
-  function hitSound() {
+  function hitSound(when = null) {
     if (!audioCtx || audioCtx.state !== 'running') return;
     const output = soundOutput();
     if (!output) return;
-    const now = audioCtx.currentTime;
+    const now = Number.isFinite(when) ? when : audioCtx.currentTime;
     if (!hitNoiseBuffer) hitNoiseBuffer = makeHitNoise();
     if (hitNoiseBuffer) {
       const source = audioCtx.createBufferSource();
@@ -374,6 +443,7 @@
       source.connect(filter).connect(gain).connect(output);
       source.start(now);
       source.stop(now + 0.065);
+      trackScheduled(source);
     }
     const click = audioCtx.createOscillator();
     const clickGain = audioCtx.createGain();
@@ -386,6 +456,7 @@
     click.connect(clickGain).connect(output);
     click.start(now);
     click.stop(now + 0.05);
+    trackScheduled(click);
     const thump = audioCtx.createOscillator();
     const thumpGain = audioCtx.createGain();
     thump.type = 'sine';
@@ -397,12 +468,43 @@
     thump.connect(thumpGain).connect(output);
     thump.start(now);
     thump.stop(now + 0.1);
+    trackScheduled(thump);
   }
 
   function syncSoundCursor(time) {
+    cancelScheduledSounds();
     soundLast = time;
     soundNext = 0;
     while (soundNext < items.length && items[soundNext].time < time - 0.02) soundNext += 1;
+  }
+
+  function outputLatencySeconds() {
+    let reported = 0;
+    const latency = Number(audioCtx?.outputLatency);
+    const base = Number(audioCtx?.baseLatency);
+    if (Number.isFinite(latency) && latency > 0) reported = latency;
+    else if (Number.isFinite(base) && base > 0) reported = base;
+    let measured = 0;
+    try {
+      const timestamp = audioCtx?.getOutputTimestamp?.();
+      if (timestamp && Number.isFinite(timestamp.contextTime) && timestamp.contextTime > 0) {
+        measured = Math.max(0, Number(audioCtx.currentTime) - timestamp.contextTime);
+      }
+    } catch { /* ignore */ }
+    return Math.min(0.5, Math.max(reported, measured));
+  }
+
+  function watchAudioDeviceChanges() {
+    if (deviceWatchBound || !navigator.mediaDevices?.addEventListener) return;
+    deviceWatchBound = true;
+    navigator.mediaDevices.addEventListener('devicechange', () => {
+      // 切换耳机/蓝牙后输出链路会变，重新读取延迟并取消旧链路上已排好的打击声。
+      setTimeout(() => {
+        if (audioCtx?.state === 'suspended') audioCtx.resume().catch(() => {});
+        if (audio) syncSoundCursor(Number(audio.currentTime) || 0);
+        draw();
+      }, 350);
+    });
   }
 
   function playDueKeySounds(time) {
@@ -410,11 +512,22 @@
       syncSoundCursor(time);
       return;
     }
-    while (soundNext < items.length && items[soundNext].time <= time + 0.025) {
+    if (!audioCtx || audioCtx.state !== 'running') {
+      soundLast = time;
+      return;
+    }
+    const ctxNow = audioCtx.currentTime;
+    // 提前调度一个窗口，把音符的媒体时间换算成 AudioContext 时间。
+    // 画面已经按输出延迟后移，因此这里直接按媒体时间调度即可，
+    // 音乐与打击声会经过同一条输出链路后在判定点响起。
+    const lookahead = 0.2;
+    while (soundNext < items.length && items[soundNext].time <= time + lookahead) {
       const noteTime = items[soundNext].time;
-      if (noteTime > soundLast - 0.04) {
-        keySound();
-        hitSound();
+      if (noteTime >= time - 0.04) {
+        const target = ctxNow + (noteTime - time);
+        const when = Math.max(ctxNow + 0.001, target);
+        keySound(when);
+        hitSound(when);
       }
       while (soundNext < items.length && Math.abs(items[soundNext].time - noteTime) < 0.002) soundNext += 1;
     }
@@ -599,6 +712,11 @@
         draw();
         updateUi();
       });
+      ['pause', 'seeking', 'seeked', 'waiting', 'stalled'].forEach((eventName) => {
+        audio.addEventListener(eventName, () => {
+          if (audio) syncSoundCursor(Number(audio.currentTime) || 0);
+        });
+      });
       audio.addEventListener('error', () => fail('音频加载失败'));
 
       await loadChart(0, false);
@@ -646,6 +764,7 @@
   });
   speedValue.textContent = Number(speedInput.value).toFixed(1);
   volumeValue.textContent = String(Math.round(soundVolume * 100));
+  watchAudioDeviceChanges();
 
   const cachedFps = window.DCFps?.cached?.();
   if (cachedFps) {
